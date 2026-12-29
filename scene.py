@@ -168,17 +168,17 @@ def build():
     box("cushion", bg, (0.55, 0.28, 0.5), (-2.35, 4.15, 0.72), CREAM, bevel=0.1, rot=(D2R(-10), 0, D2R(6)))
 
     # picture frame on the wall
-    box("frame", bg, (0.9, 0.06, 1.05), (-1.35, 7.02, 2.60), FRAME, bevel=0.02)
-    blob("frame_art", bg, (0.26, 0.03, 0.30), (-1.35, 6.95, 2.60), LEAF, ol=0.0, segs=24)
+    box("frame", bg, (0.9, 0.06, 1.05), (-2.30, 7.02, 2.60), FRAME, bevel=0.02)
+    blob("frame_art", bg, (0.26, 0.03, 0.30), (-2.30, 6.95, 2.60), LEAF, ol=0.0, segs=24)
     for i in range(4):
         a = D2R(i * 90 + 20)
         blob("frame_petal%d" % i, bg, (0.09, 0.02, 0.19),
-             (-1.35 + 0.17*math.sin(a), 6.95, 2.60 + 0.20*math.cos(a)), LEAF, ol=0.0, segs=20,
+             (-2.30 + 0.17*math.sin(a), 6.95, 2.60 + 0.20*math.cos(a)), LEAF, ol=0.0, segs=20,
              rot=(0, a, 0))
 
     # floor lamp
     box("lamp_pole", bg, (0.06, 0.06, 1.7), (1.95, 3.4, 0.85), FRAME)
-    blob("lamp_shade", bg, (0.42, 0.42, 0.34), (1.95, 3.4, 1.95), LAMPC, ol=0.0, segs=32)
+    blob("lamp_shade", bg, (0.30, 0.30, 0.26), (1.95, 3.4, 2.05), LAMPC, ol=0.0, segs=32)
     lamp_light = bpy.data.lights.new("lamp_bulb", 'POINT')
     lamp_light.energy = 25
     lamp_light.color = (1.0, 0.83, 0.60)
@@ -199,41 +199,41 @@ def build():
     # ===== character =====
     root = empty("char_root", (0, 0, 0))
 
-    body = empty("body", (0, 0, 1.02), root)
-    blob("torso", body, (0.56, 0.34, 0.54), (0, 0, 0), CREAM, ol=0.045)
-    blob("collar", body, (0.17, 0.13, 0.06), (0, -0.04, 0.44), WHITE, ol=0.03)
-    arm_l = empty("arm_l", (-0.50, 0.02, 0.10), body, rot=(0, D2R(-24), 0))
-    blob("arm_l_m", arm_l, (0.150, 0.140, 0.38), (0, 0, -0.02), SLEEVE, ol=0.04)
-    arm_r = empty("arm_r", (0.50, 0.02, 0.10), body, rot=(0, D2R(24), 0))
-    blob("arm_r_m", arm_r, (0.150, 0.140, 0.38), (0, 0, -0.02), SLEEVE, ol=0.04)
-    hand_l = empty("hand_l", (-0.105, -0.33, -0.26), body)
-    blob("hand_l_m", hand_l, (0.125, 0.10, 0.125), (0, 0, 0), WHITE, ol=0.035)
-    hand_r = empty("hand_r", (0.105, -0.33, -0.26), body)
-    blob("hand_r_m", hand_r, (0.125, 0.10, 0.125), (0, 0, 0), WHITE, ol=0.035)
+    body = empty("body", (0, 0, 0.98), root)
+    blob("torso", body, (0.44, 0.34, 0.50), (0, 0, 0), CREAM, ol=0.042)
+    blob("collar", body, (0.155, 0.12, 0.05), (0, -0.06, 0.42), WHITE, ol=0.028)
+    arm_l = empty("arm_l", (-0.415, -0.02, 0.05), body, rot=(0, D2R(-22), 0))
+    blob("arm_l_m", arm_l, (0.135, 0.130, 0.34), (0, 0, -0.02), SLEEVE, ol=0.038)
+    arm_r = empty("arm_r", (0.415, -0.02, 0.05), body, rot=(0, D2R(22), 0))
+    blob("arm_r_m", arm_r, (0.135, 0.130, 0.34), (0, 0, -0.02), SLEEVE, ol=0.038)
+    hand_l = empty("hand_l", (-0.115, -0.36, -0.22), body)
+    blob("hand_l_m", hand_l, (0.105, 0.09, 0.105), (0, 0, 0), WHITE, ol=0.032)
+    hand_r = empty("hand_r", (0.115, -0.36, -0.22), body)
+    blob("hand_r_m", hand_r, (0.105, 0.09, 0.105), (0, 0, 0), WHITE, ol=0.032)
 
-    neck = empty("neck", (0, 0, 1.50), root)
-    blob("neck_m", neck, (0.13, 0.12, 0.14), (0, 0, 0), WHITE, ol=0.04)
+    neck = empty("neck", (0, 0, 1.42), root)
+    blob("neck_m", neck, (0.115, 0.11, 0.12), (0, 0, 0), WHITE, ol=0.035)
 
-    head = empty("head", (0, 0, 1.95), root)
+    head = empty("head", (0, 0, 1.86), root)
     # hair behind the head
-    disc("hair", head, (0.638, 0.26, 0.37), (0, 0.05, 0.40), HAIR, ol=0.038, segs=80)
-    blob("bun", head, (0.165, 0.15, 0.155), (0, 0.08, 0.72), HAIR, ol=0.035, segs=32)
+    disc("hair", head, (0.610, 0.26, 0.40), (0, 0.05, 0.40), HAIR, ol=0.036, segs=80)
+    blob("bun", head, (0.145, 0.13, 0.135), (0, 0.07, 0.74), HAIR, ol=0.032, segs=32)
     # face
-    disc("face", head, (0.600, 0.30, 0.660), (0, -0.02, 0.0), WHITE, ol=0.042, segs=96)
+    disc("face", head, (0.580, 0.30, 0.640), (0, -0.02, 0.0), WHITE, ol=0.042, segs=96)
 
-    brow_l = empty("brow_l", (-0.255, -0.21, 0.195), head)
-    blob("brow_l_m", brow_l, (0.165, 0.045, 0.050), (0, 0, 0), OUTLINE, ol=0.0, segs=28)
-    brow_r = empty("brow_r", (0.255, -0.21, 0.195), head)
-    blob("brow_r_m", brow_r, (0.165, 0.045, 0.050), (0, 0, 0), OUTLINE, ol=0.0, segs=28)
+    brow_l = empty("brow_l", (-0.235, -0.21, 0.245), head)
+    blob("brow_l_m", brow_l, (0.150, 0.045, 0.044), (0, 0, 0), OUTLINE, ol=0.0, segs=28)
+    brow_r = empty("brow_r", (0.235, -0.21, 0.245), head)
+    blob("brow_r_m", brow_r, (0.150, 0.045, 0.044), (0, 0, 0), OUTLINE, ol=0.0, segs=28)
 
-    eye_l = empty("eye_l", (-0.230, -0.245, 0.010), head)
-    blob("eye_l_m", eye_l, (0.085, 0.05, 0.098), (0, 0, 0), OUTLINE, ol=0.0, segs=28)
-    disc("eye_l_hi", eye_l, (0.024, 0.02, 0.024), (-0.030, -0.075, 0.036), WHITE, ol=0.0, segs=16)
-    eye_r = empty("eye_r", (0.230, -0.245, 0.010), head)
-    blob("eye_r_m", eye_r, (0.085, 0.05, 0.098), (0, 0, 0), OUTLINE, ol=0.0, segs=28)
-    disc("eye_r_hi", eye_r, (0.024, 0.02, 0.024), (-0.030, -0.075, 0.036), WHITE, ol=0.0, segs=16)
+    eye_l = empty("eye_l", (-0.215, -0.245, 0.030), head)
+    blob("eye_l_m", eye_l, (0.082, 0.05, 0.094), (0, 0, 0), OUTLINE, ol=0.0, segs=28)
+    disc("eye_l_hi", eye_l, (0.017, 0.02, 0.017), (-0.028, -0.078, 0.040), WHITE, ol=0.0, segs=16)
+    eye_r = empty("eye_r", (0.215, -0.245, 0.030), head)
+    blob("eye_r_m", eye_r, (0.082, 0.05, 0.094), (0, 0, 0), OUTLINE, ol=0.0, segs=28)
+    disc("eye_r_hi", eye_r, (0.017, 0.02, 0.017), (-0.028, -0.078, 0.040), WHITE, ol=0.0, segs=16)
 
-    mouth = empty("mouth", (0, -0.245, -0.30), head)
+    mouth = empty("mouth", (0, -0.245, -0.31), head)
     disc("mouth_m", mouth, (0.105, 0.06, 0.034), (0, 0, 0), OUTLINE, ol=0.0, segs=40)
 
     # ===== lights =====
@@ -261,13 +261,13 @@ def build():
     bg.inputs[1].default_value = 0.25
 
     # ===== camera =====
-    target = empty("cam_target", (0, 0, 1.72))
+    target = empty("cam_target", (0, 0, 1.60))
     cam_data = bpy.data.cameras.new("cam")
     cam_data.lens = 50.0
     cam_data.sensor_width = 36.0
     cam = bpy.data.objects.new("cam", cam_data)
     bpy.context.scene.collection.objects.link(cam)
-    cam.location = (0, -6.6, 1.92)
+    cam.location = (0, -6.9, 1.90)
     tr = cam.constraints.new('TRACK_TO')
     tr.target = target
     tr.track_axis = 'TRACK_NEGATIVE_Z'
@@ -328,17 +328,17 @@ def animate(P):
 
     # --- camera: slow push-in with a gentle drift ---
     cam_path = [
-        (1,    (0.00, -6.65, 1.92)),
-        (300,  (0.07, -6.30, 1.96)),
-        (600,  (-0.10, -6.00, 1.92)),
-        (900,  (0.12, -5.80, 1.98)),
-        (1200, (-0.08, -5.55, 1.93)),
-        (1500, (0.07, -5.38, 1.97)),
-        (1728, (0.00, -5.25, 1.94)),
+        (1,    (0.00, -6.95, 1.90)),
+        (300,  (0.07, -6.75, 1.94)),
+        (600,  (-0.10, -6.55, 1.90)),
+        (900,  (0.12, -6.40, 1.96)),
+        (1200, (-0.08, -6.25, 1.91)),
+        (1500, (0.07, -6.15, 1.95)),
+        (1728, (0.00, -6.05, 1.92)),
     ]
     for f, loc in cam_path:
         kf(cam, "location", f, loc)
-    for f, loc in [(1, (0, 0, 1.74)), (600, (0, 0, 1.76)), (1200, (0, 0, 1.71)), (1728, (0, 0, 1.74))]:
+    for f, loc in [(1, (0, 0, 1.62)), (600, (0, 0, 1.64)), (1200, (0, 0, 1.59)), (1728, (0, 0, 1.62))]:
         kf(target, "location", f, loc)
 
     # --- idle body sway + bob ---
