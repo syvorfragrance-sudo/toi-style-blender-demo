@@ -149,7 +149,7 @@ def box(name, parent, size, loc=(0,0,0), color=WHITE, rot=(0,0,0), bevel=0.0, ro
     m = mat(name + "_m", color, rough)
     _prep(o, parent, loc, rot, size, m)
     if ol > 0:
-        _outline_copy(o, ol, mat("outline_m", OUTLINE, 0.95), shift=0.008)
+        _outline_copy(o, ol, mat("outline_m", OUTLINE, 0.95), shift=0.035)
     return o
 
 def torus(name, parent, big, small, loc=(0,0,0), color=GLASS, rot=(0,0,0), segs=48):
@@ -246,7 +246,7 @@ def build():
     blob("lock_r", head, (0.085, 0.11, 0.235), (0.590, -0.01, -0.05), HAIR, ol=0.030, rot=(0, D2R(-6), 0), segs=28)
     blob("bun", head, (0.155, 0.140, 0.145), (0, 0.12, 0.660), HAIR, ol=0.032, segs=32)
     disc("face", head, (0.615, 0.32, 0.560), (0, -0.03, 0.0), WHITE, ol=0.050, segs=96)
-    disc("fringe", head, (0.480, 0.10, 0.215), (0, -0.150, 0.450), HAIR, ol=0.028, segs=80)
+    disc("fringe", head, (0.400, 0.10, 0.200), (0, -0.150, 0.465), HAIR, ol=0.028, segs=80)
     for i, (hx, hz, hr, ang) in enumerate([(-0.18, 0.420, 0.120, 14), (0.05, 0.440, 0.130, -10)]):
         blob("strand%d" % i, head, (hr, 0.045, 0.024), (hx, -0.215, hz), HAIR2, ol=0.0,
              rot=(0, D2R(ang), 0), segs=24)
