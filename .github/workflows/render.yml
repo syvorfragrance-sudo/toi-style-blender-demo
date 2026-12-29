@@ -9,13 +9,13 @@ on:
         options: [smoke, full]
         default: smoke
       samples:
-        default: "24"
+        default: "16"
       resx:
         default: "1280"
       resy:
         default: "720"
       duration:
-        default: "72"
+        default: "60"
 
 jobs:
   render:
@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     steps:
       - uses: actions/checkout@v4
       - name: Cache Blender
@@ -46,7 +46,7 @@ jobs:
         env:
           MODE: ${{ inputs.mode }}
           SHARD: ${{ matrix.shard }}
-          SHARDS: "4"
+          SHARDS: "12"
           DURATION: ${{ inputs.duration }}
           SAMPLES: ${{ inputs.samples }}
           RESX: ${{ inputs.resx }}

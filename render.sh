@@ -3,16 +3,14 @@ set -euo pipefail
 BL=/opt/blender-4.2.3-linux-x64/blender
 MODE="${MODE:-smoke}"
 SHARDS="${SHARDS:-4}"
-DURATION="${DURATION:-72}"
+DURATION="${DURATION:-60}"
 SAMPLES="${SAMPLES:-24}"
 RESX="${RESX:-1280}"
 RESY="${RESY:-720}"
 SHARD="${SHARD:-0}"
 mkdir -p out
 if [ "$MODE" = "smoke" ]; then
-  case "$SHARD" in
-    0) ST=1 ;; 1) ST=480 ;; 2) ST=960 ;; 3) ST=1500 ;; *) ST=1 ;;
-  esac
+  ST=$(( SHARD * 120 + 1 ))
   echo "smoke stills: $ST"
   "$BL" -b -noaudio --factory-startup -P scene.py -- \
      --samples 16 --resx 960 --resy 540 --stills "$ST" --start 1 --end 1728 2>&1 | tail -25
