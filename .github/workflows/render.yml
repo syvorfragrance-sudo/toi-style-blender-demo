@@ -72,6 +72,7 @@ jobs:
     if: inputs.mode == 'full'
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           pattern: frames-*
@@ -84,14 +85,10 @@ jobs:
           sudo apt-get install -y -qq ffmpeg
           ffmpeg -version | head -1
       - name: Encode
-        run: |
-          set -e
-          echo "frames: $(ls frames | wc -l)"
-          ls frames | sort | head -3
-          ffmpeg -y -hide_banner -loglevel warning -framerate 24 -start_number 1 \
-            -i frames/frame_%04d.png -c:v libx264 -preset medium -crf 20 \
-            -pix_fmt yuv420p -movflags +faststart demo.mp4
-          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,r_frame_rate,nb_frames -of default=nw=1 demo.mp4
+        env:
+          DURATION: ${{ inputs.duration }}
+          AUDIO: vo.wav
+        run: bash encode.sh
       - uses: actions/upload-artifact@v4
         with:
           name: video

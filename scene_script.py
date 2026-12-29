@@ -41,15 +41,15 @@ CAST = {
              "mouth_half": "char_boss_mouth_open.png", "mouth_open": "char_boss_mouth_open.png",
              "eyes_closed": "char_boss_base.png"},
 }
-BGS = {"hall": "bg_hall.png", "class": "bg_class.png", "gym": "bg_gym.png", "office": "bg_office.png"}
+BGS = {"hall": "bg_hall_soft.png", "class": "bg_class_soft.png", "gym": "bg_gym_soft.png", "office": "bg_office_soft.png"}
 
 CW, CH = 4.20, 4.20
 CZ = 0.46
-CAM_Y = -6.90
-CAM_Z = 1.62
-FOCUS_Z = 1.62
-COUNTER_Z = 2.72
-COUNTER_W, COUNTER_H = 0.95, 0.44
+CAM_Y = -7.90
+CAM_Z = 1.75
+FOCUS_Z = 1.75
+COUNTER_Z = 2.92
+COUNTER_W, COUNTER_H = 0.92, 0.42
 
 
 def tex_mat(path):
@@ -146,7 +146,7 @@ def build():
     bpy.context.scene.camera = cam
     cam_data.dof.use_dof = True
     cam_data.dof.focus_object = focus
-    cam_data.dof.aperture_fstop = 1.1
+    cam_data.dof.aperture_fstop = 0.9
 
     world = bpy.data.worlds.new("W")
     bpy.context.scene.world = world
