@@ -71,16 +71,15 @@ def build():
     sc.frame_end = FEND
 
     # background room plane (pre-softened art)
-    room = plane("room", 9.0, 5.1, (0, 9.0, 1.35), tex_mat(os.path.join(ART, "room.png")))
-    room.scale = (9.0, 5.1, 1.0)
+    room = plane("room", 15.0, 8.6, (0, 9.0, 1.35), tex_mat(os.path.join(ART, "room.png")))
 
     # character: one plane per expression variant, stacked at the same spot
     rig = bpy.data.objects.new("rig", None)
     bpy.context.scene.collection.objects.link(rig)
     rig.location = (0, 0, 0)
 
-    CW, CH = 2.95, 2.95          # plane size (art is square)
-    CZ = 1.18                     # vertical centre so the body runs off frame bottom
+    CW, CH = 2.45, 2.45          # plane size (art is square)
+    CZ = 1.10                     # vertical centre so the body runs off frame bottom
     planes = {}
     for i, k in enumerate(EXPR):
         p = plane("char_" + k, CW, CH, (0, -0.002 * i, CZ), tex_mat(os.path.join(ART, "char_%s.png" % k)), rig)
@@ -89,7 +88,7 @@ def build():
     # camera
     focus = bpy.data.objects.new("focus", None)
     bpy.context.scene.collection.objects.link(focus)
-    focus.location = (0, 0, 1.70)
+    focus.location = (0, 0, 1.62)
     cam_data = bpy.data.cameras.new("cam")
     cam_data.lens = 50.0
     cam_data.sensor_width = 36.0
@@ -201,7 +200,7 @@ def animate(P):
                    (1440, (0.00, -5.88, 1.35))]:
         cam.location = loc
         cam.keyframe_insert("location", frame=f)
-    for f, loc in [(1, (0, 0, 1.70)), (720, (0, 0, 1.72)), (1440, (0, 0, 1.69))]:
+    for f, loc in [(1, (0, 0, 1.62)), (720, (0, 0, 1.64)), (1440, (0, 0, 1.61))]:
         focus.location = loc
         focus.keyframe_insert("location", frame=f)
 
