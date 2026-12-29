@@ -1,0 +1,21 @@
+{
+  "duration": 54.0,
+  "segments": [
+    {"t0": 0.00,  "t1": 1.67,  "bg": "bedroom", "char": "woman", "counter": "100", "brow": "brow_raised", "cam_y": -10.70, "focus_z": 2.117},
+    {"t0": 1.67,  "t1": 4.02,  "bg": "bedroom", "char": "woman", "counter": "100", "brow": "brow_sad",    "cam_y": -10.70, "focus_z": 2.117},
+    {"t0": 4.02,  "t1": 5.90,  "bg": "bedroom", "char": "woman", "counter": "100", "brow": "brow_raised", "cam_y": -7.90,  "focus_z": 1.65},
+    {"t0": 5.90,  "t1": 9.89,  "bg": "bedroom", "char": "woman", "counter": "100", "brow": "brow_sad",    "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 9.89,  "t1": 13.60, "bg": "kitchen", "char": "woman", "counter": "100", "brow": "brow_sad",    "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 13.60, "t1": 17.16, "bg": "hall",    "char": "woman", "counter": "100", "brow": "brow_sad",    "cam_y": -7.90,  "focus_z": 1.65},
+    {"t0": 17.16, "t1": 20.47, "bg": "hall",    "char": "woman", "counter": "100", "brow": "brow_raised", "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 20.47, "t1": 25.03, "bg": "hall",    "char": "woman", "counter": "100", "brow": "brow_sad",    "cam_y": -7.90,  "focus_z": 1.65},
+    {"t0": 25.03, "t1": 26.56, "bg": "hall",    "char": "woman", "counter": "12",  "brow": "brow_sad",    "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 26.56, "t1": 27.85, "bg": "hall",    "char": "man",   "counter": "12",  "brow": "brow_angry",  "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 27.85, "t1": 32.08, "bg": "class",   "char": "woman", "counter": "12",  "brow": "brow_sad",    "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 32.08, "t1": 34.49, "bg": "class",   "char": "woman", "counter": "12",  "brow": "brow_raised", "cam_y": -7.90,  "focus_z": 1.65},
+    {"t0": 34.49, "t1": 38.97, "bg": "court",   "char": "woman", "counter": "9",   "brow": "brow_raised", "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 38.97, "t1": 43.00, "bg": "court",   "char": "woman", "counter": "9",   "brow": "brow_sad",    "cam_y": -7.90,  "focus_z": 1.65},
+    {"t0": 43.00, "t1": 45.15, "bg": "court",   "char": "woman", "counter": "0",   "brow": "brow_sad",    "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 45.15, "t1": 54.00, "bg": "card",    "char": null,    "counter": null}
+  ]
+}

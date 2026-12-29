@@ -46,7 +46,8 @@ CAST = {
              "eyes_closed": "char_boss_base.png"},
 }
 BGS = {"hall": "bg_hall_soft.png", "class": "bg_class_soft.png", "gym": "bg_gym_soft.png", "office": "bg_office_soft.png",
-       "wrestle": "bg_wrestle_soft.png", "stadium": "bg_stadium_soft.png", "gym2": "bg_gym2_soft.png"}
+       "wrestle": "bg_wrestle_soft.png", "stadium": "bg_stadium_soft.png", "gym2": "bg_gym2_soft.png",
+       "bedroom": "bg_bedroom_soft.png", "kitchen": "bg_kitchen_soft.png", "court": "bg_court_soft.png"}
 
 CW, CH = 4.20, 4.20
 CZ = 0.46
