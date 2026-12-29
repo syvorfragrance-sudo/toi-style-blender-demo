@@ -219,10 +219,10 @@ def build():
     root = empty("char_root", (0, 0, 0))
 
     body = empty("body", (0, 0, 0.98), root)
-    blob("torso", body, (0.545, 0.36, 0.460), (0, 0, 0), CREAM, ol=0.044)
-    blob("shoulder_l", body, (-0.455, 0.02, 0.30), (0.175, 0.170, 0.150), CREAM, ol=0.040)
-    blob("shoulder_r", body, (0.455, 0.02, 0.30), (0.175, 0.170, 0.150), CREAM, ol=0.040)
-    disc("scarf", body, (0.250, 0.30, 0.085), (0, -0.04, 0.36), SCARF, ol=0.030, segs=48)
+    blob("torso", body, (0.560, 0.36, 0.420), (0, 0, -0.01), CREAM, ol=0.044)
+    blob("shoulder_l", body, (-0.500, 0.02, 0.24), (0.190, 0.175, 0.155), CREAM, ol=0.040)
+    blob("shoulder_r", body, (0.500, 0.02, 0.24), (0.190, 0.175, 0.155), CREAM, ol=0.040)
+    disc("scarf", body, (0.225, 0.30, 0.070), (0, -0.05, 0.375), SCARF, ol=0.028, segs=48)
     arm_l = empty("arm_l", (-0.300, -0.16, -0.04), body, rot=(0, D2R(-40), 0))
     blob("arm_l_m", arm_l, (0.120, 0.130, 0.315), (0, 0, -0.02), SLEEVE, ol=0.036)
     arm_r = empty("arm_r", (0.300, -0.16, -0.04), body, rot=(0, D2R(40), 0))
@@ -230,25 +230,26 @@ def build():
 
     hand_l = empty("hand_l", (-0.105, -0.315, -0.20), body)
     disc("hand_l_palm", hand_l, (0.105, 0.075, 0.125), (0, 0, 0), WHITE, ol=0.030, segs=40)
-    blob("hand_l_f1", hand_l, (0.028, 0.05, 0.072), (-0.036, -0.02, 0.115), WHITE, ol=0.024, segs=16)
-    blob("hand_l_f2", hand_l, (0.028, 0.05, 0.072), (0.034, -0.02, 0.112), WHITE, ol=0.024, segs=16)
+    disc("hand_l_l1", hand_l, (0.075, 0.02, 0.009), (0, -0.055, 0.045), OUTLINE, ol=0.0, segs=24)
+    disc("hand_l_l2", hand_l, (0.070, 0.02, 0.009), (0, -0.055, -0.015), OUTLINE, ol=0.0, segs=24)
     hand_r = empty("hand_r", (0.105, -0.315, -0.20), body)
     disc("hand_r_palm", hand_r, (0.105, 0.075, 0.125), (0, 0, 0), WHITE, ol=0.030, segs=40)
-    blob("hand_r_f1", hand_r, (0.028, 0.05, 0.072), (-0.036, -0.02, 0.115), WHITE, ol=0.024, segs=16)
-    blob("hand_r_f2", hand_r, (0.028, 0.05, 0.072), (0.034, -0.02, 0.112), WHITE, ol=0.024, segs=16)
+    disc("hand_r_l1", hand_r, (0.075, 0.02, 0.009), (0, -0.055, 0.045), OUTLINE, ol=0.0, segs=24)
+    disc("hand_r_l2", hand_r, (0.070, 0.02, 0.009), (0, -0.055, -0.015), OUTLINE, ol=0.0, segs=24)
 
     neck = empty("neck", (0, 0, 1.34), root)
     disc("neck_m", neck, (0.120, 0.13, 0.095), (0, 0, 0), WHITE, ol=0.032, segs=32)
 
     head = empty("head", (0, 0, 1.88), root)
-    disc("hair_back", head, (0.670, 0.30, 0.470), (0, 0.08, 0.185), HAIR, ol=0.042, segs=96)
-    blob("lock_l", head, (0.090, 0.11, 0.250), (-0.585, -0.02, -0.09), HAIR, ol=0.030, rot=(0, D2R(7), 0), segs=28)
-    blob("lock_r", head, (0.090, 0.11, 0.250), (0.585, -0.02, -0.09), HAIR, ol=0.030, rot=(0, D2R(-7), 0), segs=28)
-    blob("bun", head, (0.150, 0.135, 0.140), (0, 0.10, 0.585), HAIR, ol=0.032, segs=32)
+    disc("hair_back", head, (0.665, 0.30, 0.400), (0, 0.09, 0.265), HAIR, ol=0.040, segs=96)
+    blob("lock_l", head, (0.085, 0.11, 0.235), (-0.590, -0.01, -0.05), HAIR, ol=0.030, rot=(0, D2R(6), 0), segs=28)
+    blob("lock_r", head, (0.085, 0.11, 0.235), (0.590, -0.01, -0.05), HAIR, ol=0.030, rot=(0, D2R(-6), 0), segs=28)
+    blob("bun", head, (0.155, 0.140, 0.145), (0, 0.12, 0.660), HAIR, ol=0.032, segs=32)
     disc("face", head, (0.615, 0.32, 0.560), (0, -0.03, 0.0), WHITE, ol=0.050, segs=96)
-    for i, (hx, hz, hr, ang) in enumerate([(-0.30, 0.395, 0.150, 22), (0.0, 0.430, 0.165, 0), (0.30, 0.395, 0.150, -22)]):
-        blob("fringe%d" % i, head, (hr, 0.075, 0.115), (hx, -0.185, hz), HAIR2, ol=0.026,
-             rot=(0, D2R(ang), 0), segs=28)
+    disc("fringe", head, (0.560, 0.10, 0.175), (0, -0.150, 0.395), HAIR, ol=0.030, segs=80)
+    for i, (hx, hz, hr, ang) in enumerate([(-0.24, 0.430, 0.150, 14), (0.06, 0.455, 0.160, -10)]):
+        blob("strand%d" % i, head, (hr, 0.045, 0.028), (hx, -0.215, hz), HAIR2, ol=0.0,
+             rot=(0, D2R(ang), 0), segs=24)
 
     brow_l = empty("brow_l", (-0.175, -0.235, 0.230), head)
     blob("brow_l_m", brow_l, (0.185, 0.050, 0.056), (0, 0, 0), OUTLINE, ol=0.0, segs=28)
