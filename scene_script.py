@@ -61,7 +61,8 @@ BGS = {"hall": "bg_hall_soft.png", "class": "bg_class_soft.png", "gym": "bg_gym_
        "wrestle": "bg_wrestle_soft.png", "stadium": "bg_stadium_soft.png", "gym2": "bg_gym2_soft.png",
        "bedroom": "bg_bedroom_soft.png", "kitchen": "bg_kitchen_soft.png", "court": "bg_court_soft.png",
        "bath": "bg_bath_soft.png", "street": "bg_street_soft.png", "covered": "bg_covered_soft.png",
-       "gate": "bg_gate_soft.png", "grad": "bg_grad_soft.png"}
+       "gate": "bg_gate_soft.png", "grad": "bg_grad_soft.png",
+       "freeze": "bg_freeze_soft.png", "freeze2": "bg_freeze2_soft.png"}
 
 CW, CH = 4.20, 4.20
 CZ = 0.46
