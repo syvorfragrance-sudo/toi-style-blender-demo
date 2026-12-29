@@ -47,7 +47,8 @@ CAST = {
 }
 BGS = {"hall": "bg_hall_soft.png", "class": "bg_class_soft.png", "gym": "bg_gym_soft.png", "office": "bg_office_soft.png",
        "wrestle": "bg_wrestle_soft.png", "stadium": "bg_stadium_soft.png", "gym2": "bg_gym2_soft.png",
-       "bedroom": "bg_bedroom_soft.png", "kitchen": "bg_kitchen_soft.png", "court": "bg_court_soft.png"}
+       "bedroom": "bg_bedroom_soft.png", "kitchen": "bg_kitchen_soft.png", "court": "bg_court_soft.png",
+       "bath": "bg_bath_soft.png", "street": "bg_street_soft.png", "covered": "bg_covered_soft.png"}
 
 CW, CH = 4.20, 4.20
 CZ = 0.46
@@ -55,6 +56,10 @@ CAM_Y = -7.90
 CAM_Z = 1.75
 FOCUS_Z = 1.75
 COUNTER_Z = 2.90
+MIRROR_S = 0.55
+CHAR_A_X = -1.30
+MIRROR_X = 1.30
+Z_A = 0.90
 COUNTER_W, COUNTER_H = 0.86, 0.39
 
 
@@ -76,6 +81,24 @@ def tex_mat(path):
     tx.extension = 'CLIP'
     nt.links.new(tx.outputs["Color"], emi.inputs["Color"])
     nt.links.new(tx.outputs["Alpha"], mix.inputs["Fac"])
+    nt.links.new(trn.outputs[0], mix.inputs[1])
+    nt.links.new(emi.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs["Surface"])
+    return m
+
+
+def glass_mat():
+    m = bpy.data.materials.new("glass")
+    m.use_nodes = True
+    nt = m.node_tree
+    for n in list(nt.nodes):
+        nt.nodes.remove(n)
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    trn = nt.nodes.new("ShaderNodeBsdfTransparent")
+    emi = nt.nodes.new("ShaderNodeEmission")
+    emi.inputs[0].default_value = (0.80, 0.88, 0.96, 1.0)
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    mix.inputs["Fac"].default_value = 0.11
     nt.links.new(trn.outputs[0], mix.inputs[1])
     nt.links.new(emi.outputs[0], mix.inputs[2])
     nt.links.new(mix.outputs[0], out.inputs["Surface"])
@@ -130,12 +153,29 @@ def build():
                                            tex_mat(os.path.join(ART, files[k])), rig)
             i += 1
 
+    # mirror-scene cast: real subject (left) and reflection (right, flipped)
+    for who, files in CAST.items():
+        for k in EXPR:
+            objs[("charA", who, k)] = plane("A_%s_%s" % (who, k), CW * MIRROR_S, CH * MIRROR_S,
+                                            (CHAR_A_X, -0.40 - 0.001 * i, Z_A),
+                                            tex_mat(os.path.join(ART, files[k])))
+            objs[("mirror", who, k)] = plane("M_%s_%s" % (who, k), -CW * MIRROR_S, CH * MIRROR_S,
+                                             (MIRROR_X, -0.42, Z_A),
+                                             tex_mat(os.path.join(ART, files[k])))
+            i += 1
+    objs[("mframe", "A")] = plane("mframeA", 3.10, 3.50, (MIRROR_X, -0.50, 1.40),
+                                  tex_mat(os.path.join(SART, "mirror_frame.png")))
+    objs[("glass", "A")] = plane("glassA", 2.90, 3.30, (MIRROR_X, -0.46, 1.40), glass_mat())
+    objs[("mframe", "B")] = plane("mframeB", 5.20, 3.40, (0, -0.12, 1.55),
+                                  tex_mat(os.path.join(SART, "mirror_frame_big.png")))
+    objs[("glass", "B")] = plane("glassB", 5.00, 3.20, (0, -0.10, 1.55), glass_mat())
+
     # counters above the head
     counters = sorted({seg["counter"] for seg in SEGS if seg.get("counter")})
     log("counters:", counters)
     for n in counters:
         objs[("cnt", n)] = plane("cnt_" + n, COUNTER_W, COUNTER_H,
-                                 (0, -0.05, COUNTER_Z), tex_mat(os.path.join(SART, "counter_%s.png" % n)))
+                                 (0, -0.20, COUNTER_Z), tex_mat(os.path.join(SART, "counter_%s.png" % n)))
 
     # camera
     focus = bpy.data.objects.new("focus", None)
@@ -240,7 +280,21 @@ def animate(P):
         if kind == "bg":
             return s.get("bg") == obj_key[1]
         if kind == "char":
-            return s.get("char") == obj_key[1] and ex.get(frame, "base") == obj_key[2]
+            if s.get("char") != obj_key[1] or s.get("mirror") == "A":
+                return False
+            return ex.get(frame, "base") == obj_key[2]
+        if kind == "charA":
+            if s.get("char") != obj_key[1] or s.get("mirror") != "A":
+                return False
+            return ex.get(frame, "base") == obj_key[2]
+        if kind == "mirror":
+            if s.get("mirror") != "A":
+                return False
+            return s.get("mirror_who") == obj_key[1] and s.get("mirror_expr", "mouth_open") == obj_key[2]
+        if kind == "mframe":
+            return s.get("mirror") == obj_key[1]
+        if kind == "glass":
+            return s.get("mirror") == obj_key[1]
         if kind == "cnt":
             return s.get("counter") == obj_key[1]
         return False
