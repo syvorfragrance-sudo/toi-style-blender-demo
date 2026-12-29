@@ -96,9 +96,9 @@ def glass_mat():
     out = nt.nodes.new("ShaderNodeOutputMaterial")
     trn = nt.nodes.new("ShaderNodeBsdfTransparent")
     emi = nt.nodes.new("ShaderNodeEmission")
-    emi.inputs[0].default_value = (0.80, 0.88, 0.96, 1.0)
+    emi.inputs[0].default_value = (0.86, 0.93, 0.99, 1.0)
     mix = nt.nodes.new("ShaderNodeMixShader")
-    mix.inputs["Fac"].default_value = 0.11
+    mix.inputs["Fac"].default_value = 0.045
     nt.links.new(trn.outputs[0], mix.inputs[1])
     nt.links.new(emi.outputs[0], mix.inputs[2])
     nt.links.new(mix.outputs[0], out.inputs["Surface"])
@@ -166,9 +166,9 @@ def build():
     objs[("mframe", "A")] = plane("mframeA", 3.10, 3.50, (MIRROR_X, -0.50, 1.40),
                                   tex_mat(os.path.join(SART, "mirror_frame.png")))
     objs[("glass", "A")] = plane("glassA", 2.90, 3.30, (MIRROR_X, -0.46, 1.40), glass_mat())
-    objs[("mframe", "B")] = plane("mframeB", 5.20, 3.40, (0, -0.12, 1.55),
+    objs[("mframe", "B")] = plane("mframeB", 4.80, 2.90, (0, -0.12, 1.60),
                                   tex_mat(os.path.join(SART, "mirror_frame_big.png")))
-    objs[("glass", "B")] = plane("glassB", 5.00, 3.20, (0, -0.10, 1.55), glass_mat())
+    objs[("glass", "B")] = plane("glassB", 4.60, 2.70, (0, -0.10, 1.60), glass_mat())
 
     # counters above the head
     counters = sorted({seg["counter"] for seg in SEGS if seg.get("counter")})
