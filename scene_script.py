@@ -130,7 +130,9 @@ def build():
             i += 1
 
     # counters above the head
-    for n in ["3", "9", "412", "28", "11"]:
+    counters = sorted({seg["counter"] for seg in SEGS if seg.get("counter")})
+    log("counters:", counters)
+    for n in counters:
         objs[("cnt", n)] = plane("cnt_" + n, COUNTER_W, COUNTER_H,
                                  (0, -0.05, COUNTER_Z), tex_mat(os.path.join(SART, "counter_%s.png" % n)))
 
