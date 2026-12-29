@@ -19,6 +19,9 @@ on:
       scene:
         description: "scene python file"
         default: "scene.py"
+      shots:
+        description: "shot list json"
+        default: "shots.json"
       stills_frames:
         description: "comma list of frames for smoke stills (one per shard)"
         default: ""
@@ -72,6 +75,7 @@ jobs:
           RESX: ${{ inputs.resx }}
           RESY: ${{ inputs.resy }}
           SCENE: ${{ inputs.scene }}
+          SHOTS: ${{ inputs.shots }}
           STILLS_FRAMES: ${{ inputs.stills_frames }}
         run: bash render.sh
       - uses: actions/upload-artifact@v4
