@@ -69,6 +69,12 @@ jobs:
           pattern: frames-*
           merge-multiple: true
           path: frames
+      - name: Install ffmpeg
+        run: |
+          set -e
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -1
       - name: Encode
         run: |
           set -e
