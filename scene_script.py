@@ -127,7 +127,7 @@ def build():
     # counters above the head
     for n in ["3", "9", "412", "28", "11"]:
         objs[("cnt", n)] = plane("cnt_" + n, COUNTER_W, COUNTER_H,
-                                 (0, -0.9, COUNTER_Z), tex_mat(os.path.join(SART, "counter_%s.png" % n)))
+                                 (0, -0.05, COUNTER_Z), tex_mat(os.path.join(SART, "counter_%s.png" % n)))
 
     # camera
     focus = bpy.data.objects.new("focus", None)
