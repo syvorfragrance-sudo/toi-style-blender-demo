@@ -48,8 +48,8 @@ CZ = 0.46
 CAM_Y = -7.90
 CAM_Z = 1.75
 FOCUS_Z = 1.75
-COUNTER_Z = 2.92
-COUNTER_W, COUNTER_H = 0.92, 0.42
+COUNTER_Z = 3.00
+COUNTER_W, COUNTER_H = 0.86, 0.39
 
 
 def tex_mat(path):
