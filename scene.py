@@ -87,7 +87,7 @@ def _prep(o, parent, loc, rot, scale, m):
     o.data.materials.append(m)
     return o
 
-def _outline_copy(o, ol, m_out, shift=0.012):
+def _outline_copy(o, ol, m_out, shift=0.006):
     if ol <= 0:
         return None
     c = o.copy()
@@ -115,7 +115,7 @@ def disc(name, parent, size, loc=(0,0,0), color=WHITE, ol=0.045, segs=72, rot=(0
     bpy.ops.object.transform_apply(location=False, rotation=True, scale=False)
     m = mat(name + "_m", color, rough)
     _prep(o, parent, loc, rot, size, m)
-    _outline_copy(o, ol, mat("outline_m", OUTLINE, 0.95))
+    _outline_copy(o, ol, mat("outline_m", OUTLINE, 0.95), shift=0.006)
     return o
 
 def blob(name, parent, size, loc=(0,0,0), color=WHITE, ol=0.045, rot=(0,0,0), rough=0.92, segs=48):
@@ -128,7 +128,7 @@ def blob(name, parent, size, loc=(0,0,0), color=WHITE, ol=0.045, rot=(0,0,0), ro
     bpy.ops.object.shade_smooth()
     m = mat(name + "_m", color, rough)
     _prep(o, parent, loc, rot, size, m)
-    _outline_copy(o, ol, mat("outline_m", OUTLINE, 0.95))
+    _outline_copy(o, ol, mat("outline_m", OUTLINE, 0.95), shift=ol + 0.008)
     return o
 
 def box(name, parent, size, loc=(0,0,0), color=WHITE, rot=(0,0,0), bevel=0.0, rough=0.92):
@@ -155,29 +155,30 @@ def build():
     sc.frame_end = FEND
 
     # ===== background room =====
+    bg = empty("bg", (0, 0, 0))
     box("wall", None, (9.0, 0.2, 4.0), (0, 7.2, 3.2), WALL)
-    box("wall_low", None, (9.0, 0.2, 1.3), (0, 7.15, 0.4), WALL2)
-    box("floor", None, (9.0, 7.0, 0.1), (0, 3.2, -0.05), FLOOR)
+    box("wall_low", bg, (9.0, 0.2, 1.3), (0, 7.15, 0.4), WALL2)
+    box("floor", bg, (9.0, 7.0, 0.1), (0, 3.2, -0.05), FLOOR)
 
     # sofa (soft blocks)
-    box("sofa_base", None, (2.5, 1.1, 0.55), (-1.95, 3.9, 0.32), SOFA, bevel=0.12)
-    box("sofa_back", None, (2.5, 0.35, 0.85), (-1.95, 4.4, 0.75), SOFA, bevel=0.12)
-    box("sofa_arm", None, (0.32, 1.1, 0.7), (-3.1, 3.9, 0.42), SOFA2, bevel=0.1)
-    box("sofa_arm2", None, (0.32, 1.1, 0.7), (-0.8, 3.9, 0.42), SOFA2, bevel=0.1)
-    box("cushion", None, (0.55, 0.28, 0.5), (-2.35, 4.15, 0.72), CREAM, bevel=0.1, rot=(D2R(-10), 0, D2R(6)))
+    box("sofa_base", bg, (2.5, 1.1, 0.55), (-1.95, 3.9, 0.32), SOFA, bevel=0.12)
+    box("sofa_back", bg, (2.5, 0.35, 0.85), (-1.95, 4.4, 0.75), SOFA, bevel=0.12)
+    box("sofa_arm", bg, (0.32, 1.1, 0.7), (-3.1, 3.9, 0.42), SOFA2, bevel=0.1)
+    box("sofa_arm2", bg, (0.32, 1.1, 0.7), (-0.8, 3.9, 0.42), SOFA2, bevel=0.1)
+    box("cushion", bg, (0.55, 0.28, 0.5), (-2.35, 4.15, 0.72), CREAM, bevel=0.1, rot=(D2R(-10), 0, D2R(6)))
 
     # picture frame on the wall
-    box("frame", None, (0.9, 0.06, 1.05), (-1.35, 7.02, 2.60), FRAME, bevel=0.02)
-    blob("frame_art", None, (0.26, 0.03, 0.30), (-1.35, 6.95, 2.60), LEAF, ol=0.0, segs=24)
+    box("frame", bg, (0.9, 0.06, 1.05), (-1.35, 7.02, 2.60), FRAME, bevel=0.02)
+    blob("frame_art", bg, (0.26, 0.03, 0.30), (-1.35, 6.95, 2.60), LEAF, ol=0.0, segs=24)
     for i in range(4):
         a = D2R(i * 90 + 20)
-        blob("frame_petal%d" % i, None, (0.09, 0.02, 0.19),
+        blob("frame_petal%d" % i, bg, (0.09, 0.02, 0.19),
              (-1.35 + 0.17*math.sin(a), 6.95, 2.60 + 0.20*math.cos(a)), LEAF, ol=0.0, segs=20,
              rot=(0, a, 0))
 
     # floor lamp
-    box("lamp_pole", None, (0.06, 0.06, 1.7), (1.95, 3.4, 0.85), FRAME)
-    blob("lamp_shade", None, (0.42, 0.42, 0.34), (1.95, 3.4, 1.95), LAMPC, ol=0.0, segs=32)
+    box("lamp_pole", bg, (0.06, 0.06, 1.7), (1.95, 3.4, 0.85), FRAME)
+    blob("lamp_shade", bg, (0.42, 0.42, 0.34), (1.95, 3.4, 1.95), LAMPC, ol=0.0, segs=32)
     lamp_light = bpy.data.lights.new("lamp_bulb", 'POINT')
     lamp_light.energy = 25
     lamp_light.color = (1.0, 0.83, 0.60)
@@ -185,12 +186,15 @@ def build():
     lo = bpy.data.objects.new("lamp_bulb", lamp_light)
     bpy.context.scene.collection.objects.link(lo)
     lo.location = (1.95, 3.4, 1.9)
+    lo.parent = bg
 
     # plant in the corner
-    box("pot", None, (0.42, 0.42, 0.5), (2.85, 5.6, 0.25), SOFA2, bevel=0.06)
+    box("pot", bg, (0.42, 0.42, 0.5), (2.85, 5.6, 0.25), SOFA2, bevel=0.06)
     for i, (dx, dz, sc_) in enumerate([(-0.18, 0.42, 1.0), (0.16, 0.5, 0.85), (0.02, 0.62, 0.7)]):
-        blob("leaf%d" % i, None, (0.16*sc_, 0.1, 0.34*sc_), (2.85+dx, 5.6, 0.55+dz), LEAF,
+        blob("leaf%d" % i, bg, (0.16*sc_, 0.1, 0.34*sc_), (2.85+dx, 5.6, 0.55+dz), LEAF,
              ol=0.0, rot=(0, D2R(18 if dx > 0 else -22), 0), segs=24)
+
+    bg.scale = (1.8, 1.8, 1.8)
 
     # ===== character =====
     root = empty("char_root", (0, 0, 0))
@@ -198,13 +202,13 @@ def build():
     body = empty("body", (0, 0, 1.02), root)
     blob("torso", body, (0.56, 0.34, 0.54), (0, 0, 0), CREAM, ol=0.045)
     blob("collar", body, (0.17, 0.13, 0.06), (0, -0.04, 0.44), WHITE, ol=0.03)
-    arm_l = empty("arm_l", (-0.50, 0.02, 0.12), body, rot=(0, D2R(-16), 0))
+    arm_l = empty("arm_l", (-0.50, 0.02, 0.10), body, rot=(0, D2R(-24), 0))
     blob("arm_l_m", arm_l, (0.150, 0.140, 0.38), (0, 0, -0.02), SLEEVE, ol=0.04)
-    arm_r = empty("arm_r", (0.50, 0.02, 0.12), body, rot=(0, D2R(16), 0))
+    arm_r = empty("arm_r", (0.50, 0.02, 0.10), body, rot=(0, D2R(24), 0))
     blob("arm_r_m", arm_r, (0.150, 0.140, 0.38), (0, 0, -0.02), SLEEVE, ol=0.04)
-    hand_l = empty("hand_l", (-0.185, -0.30, -0.05), body)
+    hand_l = empty("hand_l", (-0.105, -0.33, -0.26), body)
     blob("hand_l_m", hand_l, (0.125, 0.10, 0.125), (0, 0, 0), WHITE, ol=0.035)
-    hand_r = empty("hand_r", (0.185, -0.30, -0.05), body)
+    hand_r = empty("hand_r", (0.105, -0.33, -0.26), body)
     blob("hand_r_m", hand_r, (0.125, 0.10, 0.125), (0, 0, 0), WHITE, ol=0.035)
 
     neck = empty("neck", (0, 0, 1.50), root)
@@ -212,9 +216,8 @@ def build():
 
     head = empty("head", (0, 0, 1.95), root)
     # hair behind the head
-    disc("hair_back", head, (0.665, 0.26, 0.68), (0, 0.06, 0.02), HAIR, ol=0.035, segs=80)
-    disc("hair_cap", head, (0.645, 0.24, 0.34), (0, 0.03, 0.42), HAIR, ol=0.035, segs=80)
-    blob("bun", head, (0.175, 0.16, 0.165), (0, 0.07, 0.80), HAIR, ol=0.035, segs=32)
+    disc("hair", head, (0.638, 0.26, 0.37), (0, 0.05, 0.40), HAIR, ol=0.038, segs=80)
+    blob("bun", head, (0.165, 0.15, 0.155), (0, 0.08, 0.72), HAIR, ol=0.035, segs=32)
     # face
     disc("face", head, (0.600, 0.30, 0.660), (0, -0.02, 0.0), WHITE, ol=0.042, segs=96)
 
@@ -225,13 +228,13 @@ def build():
 
     eye_l = empty("eye_l", (-0.230, -0.245, 0.010), head)
     blob("eye_l_m", eye_l, (0.085, 0.05, 0.098), (0, 0, 0), OUTLINE, ol=0.0, segs=28)
-    blob("eye_l_hi", eye_l, (0.026, 0.03, 0.026), (-0.026, -0.045, 0.036), WHITE, ol=0.0, segs=16)
+    disc("eye_l_hi", eye_l, (0.024, 0.02, 0.024), (-0.030, -0.075, 0.036), WHITE, ol=0.0, segs=16)
     eye_r = empty("eye_r", (0.230, -0.245, 0.010), head)
     blob("eye_r_m", eye_r, (0.085, 0.05, 0.098), (0, 0, 0), OUTLINE, ol=0.0, segs=28)
-    blob("eye_r_hi", eye_r, (0.026, 0.03, 0.026), (-0.026, -0.045, 0.036), WHITE, ol=0.0, segs=16)
+    disc("eye_r_hi", eye_r, (0.024, 0.02, 0.024), (-0.030, -0.075, 0.036), WHITE, ol=0.0, segs=16)
 
-    mouth = empty("mouth", (0, -0.240, -0.275), head)
-    disc("mouth_m", mouth, (0.098, 0.06, 0.042), (0, 0, 0), OUTLINE, ol=0.0, segs=40)
+    mouth = empty("mouth", (0, -0.245, -0.30), head)
+    disc("mouth_m", mouth, (0.105, 0.06, 0.034), (0, 0, 0), OUTLINE, ol=0.0, segs=40)
 
     # ===== lights =====
     def area(name, loc, rot, size, energy, color):
@@ -260,11 +263,11 @@ def build():
     # ===== camera =====
     target = empty("cam_target", (0, 0, 1.72))
     cam_data = bpy.data.cameras.new("cam")
-    cam_data.lens = 35.0
+    cam_data.lens = 50.0
     cam_data.sensor_width = 36.0
     cam = bpy.data.objects.new("cam", cam_data)
     bpy.context.scene.collection.objects.link(cam)
-    cam.location = (0, -5.5, 1.90)
+    cam.location = (0, -6.6, 1.92)
     tr = cam.constraints.new('TRACK_TO')
     tr.target = target
     tr.track_axis = 'TRACK_NEGATIVE_Z'
@@ -272,7 +275,7 @@ def build():
     bpy.context.scene.camera = cam
     cam_data.dof.use_dof = True
     cam_data.dof.focus_object = head
-    cam_data.dof.aperture_fstop = 1.4
+    cam_data.dof.aperture_fstop = 1.2
 
     # ===== render settings =====
     sc.render.engine = 'CYCLES'
@@ -325,13 +328,13 @@ def animate(P):
 
     # --- camera: slow push-in with a gentle drift ---
     cam_path = [
-        (1,    (0.00, -5.55, 1.90)),
-        (300,  (0.06, -5.20, 1.94)),
-        (600,  (-0.09, -4.90, 1.90)),
-        (900,  (0.11, -4.70, 1.96)),
-        (1200, (-0.07, -4.45, 1.91)),
-        (1500, (0.06, -4.28, 1.95)),
-        (1728, (0.00, -4.15, 1.92)),
+        (1,    (0.00, -6.65, 1.92)),
+        (300,  (0.07, -6.30, 1.96)),
+        (600,  (-0.10, -6.00, 1.92)),
+        (900,  (0.12, -5.80, 1.98)),
+        (1200, (-0.08, -5.55, 1.93)),
+        (1500, (0.07, -5.38, 1.97)),
+        (1728, (0.00, -5.25, 1.94)),
     ]
     for f, loc in cam_path:
         kf(cam, "location", f, loc)
