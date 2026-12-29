@@ -22,6 +22,20 @@ on:
       stills_frames:
         description: "comma list of frames for smoke stills (one per shard)"
         default: ""
+      title:
+        description: "title overlay png"
+        default: "assets/script/title_hook.png"
+      endcard:
+        description: "end card overlay png"
+        default: "assets/script/endcard.png"
+      title_in:
+        default: "0.2"
+      title_out:
+        default: "2.9"
+      end_in:
+        default: "47.15"
+      audio:
+        default: "vo.wav"
 
 jobs:
   render:
@@ -87,7 +101,12 @@ jobs:
       - name: Encode
         env:
           DURATION: ${{ inputs.duration }}
-          AUDIO: vo.wav
+          AUDIO: ${{ inputs.audio }}
+          TITLE: ${{ inputs.title }}
+          ENDCARD: ${{ inputs.endcard }}
+          TITLE_IN: ${{ inputs.title_in }}
+          TITLE_OUT: ${{ inputs.title_out }}
+          END_IN: ${{ inputs.end_in }}
         run: bash encode.sh
       - uses: actions/upload-artifact@v4
         with:

@@ -36,12 +36,17 @@ CAST = {
             "brow_angry": "char_man_brow_angry.png", "brow_sad": "char_man_brow_angry.png",
             "mouth_half": "char_man_mouth_open.png", "mouth_open": "char_man_mouth_open.png",
             "eyes_closed": "char_man_eyes_closed.png"},
+    "wrestler": {"base": "char_wrestler_base.png", "brow_raised": "char_wrestler_brow_angry.png",
+                 "brow_angry": "char_wrestler_brow_angry.png", "brow_sad": "char_wrestler_brow_angry.png",
+                 "mouth_half": "char_wrestler_mouth_open.png", "mouth_open": "char_wrestler_mouth_open.png",
+                 "eyes_closed": "char_wrestler_eyes_closed.png"},
     "boss": {"base": "char_boss_base.png", "brow_raised": "char_boss_brow_raised.png",
              "brow_angry": "char_boss_brow_raised.png", "brow_sad": "char_boss_brow_raised.png",
              "mouth_half": "char_boss_mouth_open.png", "mouth_open": "char_boss_mouth_open.png",
              "eyes_closed": "char_boss_base.png"},
 }
-BGS = {"hall": "bg_hall_soft.png", "class": "bg_class_soft.png", "gym": "bg_gym_soft.png", "office": "bg_office_soft.png"}
+BGS = {"hall": "bg_hall_soft.png", "class": "bg_class_soft.png", "gym": "bg_gym_soft.png", "office": "bg_office_soft.png",
+       "wrestle": "bg_wrestle_soft.png", "stadium": "bg_stadium_soft.png", "gym2": "bg_gym2_soft.png"}
 
 CW, CH = 4.20, 4.20
 CZ = 0.46

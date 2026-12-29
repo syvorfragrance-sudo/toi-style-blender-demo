@@ -1,0 +1,23 @@
+{
+  "duration": 54.0,
+  "segments": [
+    {"t0": 0.00,  "t1": 2.01,  "bg": "wrestle", "char": "man",      "counter": "1",  "brow": "brow_sad",    "cam_y": -10.70, "focus_z": 2.117},
+    {"t0": 2.01,  "t1": 3.29,  "bg": "wrestle", "char": "man",      "counter": "1",  "brow": "brow_sad",    "cam_y": -10.70, "focus_z": 2.117},
+    {"t0": 3.29,  "t1": 6.40,  "bg": "wrestle", "char": "man",      "counter": "1",  "brow": "brow_sad",    "cam_y": -7.90,  "focus_z": 1.65},
+    {"t0": 6.40,  "t1": 10.65, "bg": "hall",    "char": "man",      "counter": "12", "brow": "brow_raised", "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 10.65, "t1": 13.64, "bg": "hall",    "char": "man",      "counter": "12", "brow": "brow_raised", "cam_y": -7.90,  "focus_z": 1.65},
+    {"t0": 13.64, "t1": 17.96, "bg": "hall",    "char": "man",      "counter": "12", "brow": "brow_sad",    "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 17.96, "t1": 19.48, "bg": "wrestle", "char": "man",      "counter": "23", "brow": "brow_angry",  "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 19.48, "t1": 20.65, "bg": "wrestle", "char": "wrestler", "counter": "23", "brow": "brow_raised", "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 20.65, "t1": 23.12, "bg": "wrestle", "char": "man",      "counter": "23", "brow": "brow_angry",  "cam_y": -7.90,  "focus_z": 1.65},
+    {"t0": 23.12, "t1": 27.11, "bg": "wrestle", "char": "man",      "counter": "23", "brow": "brow_sad",    "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 27.11, "t1": 28.77, "bg": "stadium", "char": "man",      "counter": "23", "brow": "brow_sad",    "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 28.77, "t1": 33.51, "bg": "hall",    "char": "man",      "counter": "0",  "brow": "brow_raised", "cam_y": -7.90,  "focus_z": 1.65},
+    {"t0": 33.51, "t1": 35.39, "bg": "stadium", "char": "boss",     "counter": "0",  "brow": "brow_sad",    "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 35.39, "t1": 39.92, "bg": "gym2",    "char": "man",      "counter": "0",  "brow": "brow_raised", "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 39.92, "t1": 42.31, "bg": "gym2",    "char": "wrestler", "counter": "0",  "brow": "brow_raised", "cam_y": -7.90,  "focus_z": 1.65},
+    {"t0": 42.31, "t1": 43.89, "bg": "gym2",    "char": "man",      "counter": "0",  "brow": "brow_sad",    "cam_y": -7.90,  "focus_z": 1.65},
+    {"t0": 43.89, "t1": 45.67, "bg": "gym2",    "char": "man",      "counter": "0",  "brow": "brow_sad",    "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 45.67, "t1": 54.00, "bg": "card",    "char": null,       "counter": null}
+  ]
+}
