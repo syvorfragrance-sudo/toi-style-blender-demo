@@ -200,36 +200,36 @@ def build():
     root = empty("char_root", (0, 0, 0))
 
     body = empty("body", (0, 0, 0.98), root)
-    blob("torso", body, (0.44, 0.34, 0.50), (0, 0, 0), CREAM, ol=0.042)
-    blob("collar", body, (0.155, 0.12, 0.05), (0, -0.06, 0.42), WHITE, ol=0.028)
-    arm_l = empty("arm_l", (-0.415, -0.02, 0.05), body, rot=(0, D2R(-22), 0))
-    blob("arm_l_m", arm_l, (0.135, 0.130, 0.34), (0, 0, -0.02), SLEEVE, ol=0.038)
-    arm_r = empty("arm_r", (0.415, -0.02, 0.05), body, rot=(0, D2R(22), 0))
-    blob("arm_r_m", arm_r, (0.135, 0.130, 0.34), (0, 0, -0.02), SLEEVE, ol=0.038)
-    hand_l = empty("hand_l", (-0.115, -0.36, -0.22), body)
-    blob("hand_l_m", hand_l, (0.105, 0.09, 0.105), (0, 0, 0), WHITE, ol=0.032)
-    hand_r = empty("hand_r", (0.115, -0.36, -0.22), body)
-    blob("hand_r_m", hand_r, (0.105, 0.09, 0.105), (0, 0, 0), WHITE, ol=0.032)
+    blob("torso", body, (0.345, 0.30, 0.45), (0, 0, 0), CREAM, ol=0.040)
+    blob("collar", body, (0.135, 0.11, 0.045), (0, -0.08, 0.36), WHITE, ol=0.026)
+    arm_l = empty("arm_l", (-0.215, -0.20, -0.03), body, rot=(0, D2R(-32), 0))
+    blob("arm_l_m", arm_l, (0.105, 0.115, 0.26), (0, 0, -0.02), SLEEVE, ol=0.034)
+    arm_r = empty("arm_r", (0.215, -0.20, -0.03), body, rot=(0, D2R(32), 0))
+    blob("arm_r_m", arm_r, (0.105, 0.115, 0.26), (0, 0, -0.02), SLEEVE, ol=0.034)
+    hand_l = empty("hand_l", (-0.070, -0.34, -0.26), body)
+    blob("hand_l_m", hand_l, (0.088, 0.08, 0.088), (0, 0, 0), WHITE, ol=0.030)
+    hand_r = empty("hand_r", (0.070, -0.34, -0.26), body)
+    blob("hand_r_m", hand_r, (0.088, 0.08, 0.088), (0, 0, 0), WHITE, ol=0.030)
 
     neck = empty("neck", (0, 0, 1.42), root)
     blob("neck_m", neck, (0.115, 0.11, 0.12), (0, 0, 0), WHITE, ol=0.035)
 
     head = empty("head", (0, 0, 1.86), root)
     # hair behind the head
-    disc("hair", head, (0.610, 0.26, 0.40), (0, 0.05, 0.40), HAIR, ol=0.036, segs=80)
-    blob("bun", head, (0.145, 0.13, 0.135), (0, 0.07, 0.74), HAIR, ol=0.032, segs=32)
+    disc("hair", head, (0.565, 0.26, 0.44), (0, 0.06, 0.36), HAIR, ol=0.036, segs=80)
+    blob("bun", head, (0.135, 0.12, 0.125), (0, 0.08, 0.70), HAIR, ol=0.030, segs=32)
     # face
-    disc("face", head, (0.580, 0.30, 0.640), (0, -0.02, 0.0), WHITE, ol=0.042, segs=96)
+    disc("face", head, (0.590, 0.30, 0.620), (0, -0.02, 0.0), WHITE, ol=0.042, segs=96)
 
-    brow_l = empty("brow_l", (-0.235, -0.21, 0.245), head)
+    brow_l = empty("brow_l", (-0.235, -0.21, 0.290), head)
     blob("brow_l_m", brow_l, (0.150, 0.045, 0.044), (0, 0, 0), OUTLINE, ol=0.0, segs=28)
-    brow_r = empty("brow_r", (0.235, -0.21, 0.245), head)
+    brow_r = empty("brow_r", (0.235, -0.21, 0.290), head)
     blob("brow_r_m", brow_r, (0.150, 0.045, 0.044), (0, 0, 0), OUTLINE, ol=0.0, segs=28)
 
-    eye_l = empty("eye_l", (-0.215, -0.245, 0.030), head)
+    eye_l = empty("eye_l", (-0.210, -0.245, 0.030), head)
     blob("eye_l_m", eye_l, (0.082, 0.05, 0.094), (0, 0, 0), OUTLINE, ol=0.0, segs=28)
     disc("eye_l_hi", eye_l, (0.017, 0.02, 0.017), (-0.028, -0.078, 0.040), WHITE, ol=0.0, segs=16)
-    eye_r = empty("eye_r", (0.215, -0.245, 0.030), head)
+    eye_r = empty("eye_r", (0.210, -0.245, 0.030), head)
     blob("eye_r_m", eye_r, (0.082, 0.05, 0.094), (0, 0, 0), OUTLINE, ol=0.0, segs=28)
     disc("eye_r_hi", eye_r, (0.017, 0.02, 0.017), (-0.028, -0.078, 0.040), WHITE, ol=0.0, segs=16)
 
@@ -376,8 +376,8 @@ def animate(P):
         (1700, 0.00,  0,   0),
     ]
     for fr, dz, tl, trr in beats:
-        kf(brow_l, "location", fr, (-0.255, -0.20, 0.20 + dz))
-        kf(brow_r, "location", fr, (0.255, -0.20, 0.20 + dz))
+        kf(brow_l, "location", fr, (-0.235, -0.21, 0.290 + dz))
+        kf(brow_r, "location", fr, (0.235, -0.21, 0.290 + dz))
         kf(brow_l, "rotation_euler", fr, (0, D2R(tl), 0))
         kf(brow_r, "rotation_euler", fr, (0, D2R(trr), 0))
 
@@ -409,27 +409,27 @@ def animate(P):
         kf(mouth, "scale", e + 6, (1, 1, 0.45))
 
     # --- arms / hands: small gestures ---
-    kf(arm_l, "rotation_euler", 1, (0, D2R(-16), 0))
-    kf(arm_l, "rotation_euler", 430, (0, D2R(-22), D2R(6)))
-    kf(arm_l, "rotation_euler", 700, (0, D2R(-12), 0))
-    kf(arm_l, "rotation_euler", 1290, (0, D2R(-24), D2R(-4)))
-    kf(arm_l, "rotation_euler", 1500, (0, D2R(-14), 0))
-    kf(arm_r, "rotation_euler", 1, (0, D2R(16), 0))
-    kf(arm_r, "rotation_euler", 560, (0, D2R(20), D2R(-6)))
-    kf(arm_r, "rotation_euler", 880, (0, D2R(10), 0))
-    kf(arm_r, "rotation_euler", 1400, (0, D2R(24), D2R(5)))
-    kf(arm_r, "rotation_euler", 1600, (0, D2R(15), 0))
+    kf(arm_l, "rotation_euler", 1, (0, D2R(-32), 0))
+    kf(arm_l, "rotation_euler", 430, (0, D2R(-40), D2R(6)))
+    kf(arm_l, "rotation_euler", 700, (0, D2R(-28), 0))
+    kf(arm_l, "rotation_euler", 1290, (0, D2R(-42), D2R(-4)))
+    kf(arm_l, "rotation_euler", 1500, (0, D2R(-30), 0))
+    kf(arm_r, "rotation_euler", 1, (0, D2R(32), 0))
+    kf(arm_r, "rotation_euler", 560, (0, D2R(38), D2R(-6)))
+    kf(arm_r, "rotation_euler", 880, (0, D2R(26), 0))
+    kf(arm_r, "rotation_euler", 1400, (0, D2R(42), D2R(5)))
+    kf(arm_r, "rotation_euler", 1600, (0, D2R(30), 0))
 
     # right hand lifts in a small wave between frames 900-1180
-    kf(hand_r, "location", 1, (0.30, -0.16, -0.22))
-    kf(hand_r, "location", 880, (0.30, -0.16, -0.22))
-    kf(hand_r, "location", 960, (0.46, -0.22, 0.10))
+    kf(hand_r, "location", 1, (0.070, -0.34, -0.26))
+    kf(hand_r, "location", 880, (0.070, -0.34, -0.26))
+    kf(hand_r, "location", 960, (0.34, -0.30, 0.02))
     kf(hand_r, "rotation_euler", 960, (0, 0, D2R(10)))
-    kf(hand_r, "location", 1020, (0.50, -0.22, 0.18))
+    kf(hand_r, "location", 1020, (0.40, -0.30, 0.12))
     kf(hand_r, "rotation_euler", 1020, (0, 0, D2R(-12)))
-    kf(hand_r, "location", 1080, (0.46, -0.22, 0.10))
+    kf(hand_r, "location", 1080, (0.34, -0.30, 0.02))
     kf(hand_r, "rotation_euler", 1080, (0, 0, D2R(10)))
-    kf(hand_r, "location", 1150, (0.30, -0.16, -0.22))
+    kf(hand_r, "location", 1150, (0.070, -0.34, -0.26))
     kf(hand_r, "rotation_euler", 1150, (0, 0, 0))
 
     # smooth all curves
