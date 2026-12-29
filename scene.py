@@ -223,10 +223,10 @@ def build():
     blob("shoulder_l", body, (-0.500, 0.02, 0.24), (0.190, 0.175, 0.155), CREAM, ol=0.040)
     blob("shoulder_r", body, (0.500, 0.02, 0.24), (0.190, 0.175, 0.155), CREAM, ol=0.040)
     disc("scarf", body, (0.225, 0.30, 0.070), (0, -0.05, 0.375), SCARF, ol=0.028, segs=48)
-    arm_l = empty("arm_l", (-0.300, -0.16, -0.04), body, rot=(0, D2R(-40), 0))
-    blob("arm_l_m", arm_l, (0.120, 0.130, 0.315), (0, 0, -0.02), SLEEVE, ol=0.036)
-    arm_r = empty("arm_r", (0.300, -0.16, -0.04), body, rot=(0, D2R(40), 0))
-    blob("arm_r_m", arm_r, (0.120, 0.130, 0.315), (0, 0, -0.02), SLEEVE, ol=0.036)
+    arm_l = empty("arm_l", (-0.265, -0.255, -0.02), body, rot=(0, D2R(-46), 0))
+    blob("arm_l_m", arm_l, (0.130, 0.145, 0.330), (0, 0, -0.02), SLEEVE, ol=0.036)
+    arm_r = empty("arm_r", (0.265, -0.255, -0.02), body, rot=(0, D2R(46), 0))
+    blob("arm_r_m", arm_r, (0.130, 0.145, 0.330), (0, 0, -0.02), SLEEVE, ol=0.036)
 
     hand_l = empty("hand_l", (-0.105, -0.315, -0.20), body)
     disc("hand_l_palm", hand_l, (0.105, 0.075, 0.125), (0, 0, 0), WHITE, ol=0.030, segs=40)
@@ -246,9 +246,9 @@ def build():
     blob("lock_r", head, (0.085, 0.11, 0.235), (0.590, -0.01, -0.05), HAIR, ol=0.030, rot=(0, D2R(-6), 0), segs=28)
     blob("bun", head, (0.155, 0.140, 0.145), (0, 0.12, 0.660), HAIR, ol=0.032, segs=32)
     disc("face", head, (0.615, 0.32, 0.560), (0, -0.03, 0.0), WHITE, ol=0.050, segs=96)
-    disc("fringe", head, (0.560, 0.10, 0.175), (0, -0.150, 0.395), HAIR, ol=0.030, segs=80)
-    for i, (hx, hz, hr, ang) in enumerate([(-0.24, 0.430, 0.150, 14), (0.06, 0.455, 0.160, -10)]):
-        blob("strand%d" % i, head, (hr, 0.045, 0.028), (hx, -0.215, hz), HAIR2, ol=0.0,
+    disc("fringe", head, (0.450, 0.10, 0.150), (0, -0.155, 0.400), HAIR, ol=0.028, segs=80)
+    for i, (hx, hz, hr, ang) in enumerate([(-0.18, 0.420, 0.120, 14), (0.05, 0.440, 0.130, -10)]):
+        blob("strand%d" % i, head, (hr, 0.045, 0.024), (hx, -0.215, hz), HAIR2, ol=0.0,
              rot=(0, D2R(ang), 0), segs=24)
 
     brow_l = empty("brow_l", (-0.175, -0.235, 0.230), head)
