@@ -78,8 +78,8 @@ def build():
     bpy.context.scene.collection.objects.link(rig)
     rig.location = (0, 0, 0)
 
-    CW, CH = 2.90, 2.90          # plane size (art is square)
-    CZ = 1.28                     # vertical centre so the body runs off frame bottom
+    CW, CH = 4.20, 4.20          # plane size (art is square)
+    CZ = 0.46                     # vertical centre so the body runs off frame bottom
     planes = {}
     for i, k in enumerate(EXPR):
         p = plane("char_" + k, CW, CH, (0, -0.002 * i, CZ), tex_mat(os.path.join(ART, "char_%s.png" % k)), rig)
@@ -88,7 +88,7 @@ def build():
     # camera
     focus = bpy.data.objects.new("focus", None)
     bpy.context.scene.collection.objects.link(focus)
-    focus.location = (0, 0, 1.78)
+    focus.location = (0, 0, 1.42)
     cam_data = bpy.data.cameras.new("cam")
     cam_data.lens = 50.0
     cam_data.sensor_width = 36.0
@@ -200,7 +200,7 @@ def animate(P):
                    (1440, (0.00, -5.88, 1.35))]:
         cam.location = loc
         cam.keyframe_insert("location", frame=f)
-    for f, loc in [(1, (0, 0, 1.78)), (720, (0, 0, 1.80)), (1440, (0, 0, 1.77))]:
+    for f, loc in [(1, (0, 0, 1.42)), (720, (0, 0, 1.44)), (1440, (0, 0, 1.41))]:
         focus.location = loc
         focus.keyframe_insert("location", frame=f)
 
