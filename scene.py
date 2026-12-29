@@ -135,7 +135,7 @@ def blob(name, parent, size, loc=(0,0,0), color=WHITE, ol=0.045, rot=(0,0,0), ro
     _outline_copy(o, ol, mat("outline_m", OUTLINE, 0.95), shift=ol + 0.008)
     return o
 
-def box(name, parent, size, loc=(0,0,0), color=WHITE, rot=(0,0,0), bevel=0.0, rough=0.92):
+def box(name, parent, size, loc=(0,0,0), color=WHITE, rot=(0,0,0), bevel=0.0, rough=0.92, ol=0.0):
     bpy.ops.object.select_all(action='DESELECT')
     bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0,0,0))
     o = bpy.context.object
@@ -148,6 +148,8 @@ def box(name, parent, size, loc=(0,0,0), color=WHITE, rot=(0,0,0), bevel=0.0, ro
         md.segments = 4
     m = mat(name + "_m", color, rough)
     _prep(o, parent, loc, rot, size, m)
+    if ol > 0:
+        _outline_copy(o, ol, mat("outline_m", OUTLINE, 0.95), shift=0.008)
     return o
 
 def torus(name, parent, big, small, loc=(0,0,0), color=GLASS, rot=(0,0,0), segs=48):
@@ -219,9 +221,7 @@ def build():
     root = empty("char_root", (0, 0, 0))
 
     body = empty("body", (0, 0, 0.98), root)
-    blob("torso", body, (0.560, 0.36, 0.420), (0, 0, -0.01), CREAM, ol=0.044)
-    blob("shoulder_l", body, (-0.500, 0.02, 0.24), (0.190, 0.175, 0.155), CREAM, ol=0.040)
-    blob("shoulder_r", body, (0.500, 0.02, 0.24), (0.190, 0.175, 0.155), CREAM, ol=0.040)
+    box("torso", body, (1.02, 0.58, 0.76), (0, 0, 0.05), CREAM, bevel=0.26, ol=0.042)
     disc("scarf", body, (0.225, 0.30, 0.070), (0, -0.05, 0.375), SCARF, ol=0.028, segs=48)
     arm_l = empty("arm_l", (-0.265, -0.255, -0.02), body, rot=(0, D2R(-46), 0))
     blob("arm_l_m", arm_l, (0.130, 0.145, 0.330), (0, 0, -0.02), SLEEVE, ol=0.036)
@@ -246,7 +246,7 @@ def build():
     blob("lock_r", head, (0.085, 0.11, 0.235), (0.590, -0.01, -0.05), HAIR, ol=0.030, rot=(0, D2R(-6), 0), segs=28)
     blob("bun", head, (0.155, 0.140, 0.145), (0, 0.12, 0.660), HAIR, ol=0.032, segs=32)
     disc("face", head, (0.615, 0.32, 0.560), (0, -0.03, 0.0), WHITE, ol=0.050, segs=96)
-    disc("fringe", head, (0.450, 0.10, 0.150), (0, -0.155, 0.400), HAIR, ol=0.028, segs=80)
+    disc("fringe", head, (0.480, 0.10, 0.215), (0, -0.150, 0.450), HAIR, ol=0.028, segs=80)
     for i, (hx, hz, hr, ang) in enumerate([(-0.18, 0.420, 0.120, 14), (0.05, 0.440, 0.130, -10)]):
         blob("strand%d" % i, head, (hr, 0.045, 0.024), (hx, -0.215, hz), HAIR2, ol=0.0,
              rot=(0, D2R(ang), 0), segs=24)
