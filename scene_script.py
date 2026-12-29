@@ -314,6 +314,19 @@ def animate(P):
             return s.get("counter") == obj_key[1]
         return False
 
+    # per-segment card size / height (thought bubbles need to be bigger)
+    for s_ in SEGS:
+        f0 = int(round(s_["t0"] * FPS)) + 1
+        sc = s_.get("card_scale", 1.0)
+        cz = s_.get("card_z", COUNTER_Z)
+        for key, ob in objs.items():
+            if key[0] != "cnt":
+                continue
+            ob.scale = (COUNTER_W * sc, COUNTER_H * sc, 1.0)
+            ob.location = (ob.location.x, ob.location.y, cz)
+            ob.keyframe_insert("scale", frame=f0)
+            ob.keyframe_insert("location", frame=f0)
+
     for key, ob in objs.items():
         ob.hide_render = True
         ob.keyframe_insert("hide_render", frame=1)
