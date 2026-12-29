@@ -63,7 +63,7 @@ BGS = {"hall": "bg_hall_soft.png", "class": "bg_class_soft.png", "gym": "bg_gym_
        "bath": "bg_bath_soft.png", "street": "bg_street_soft.png", "covered": "bg_covered_soft.png",
        "gate": "bg_gate_soft.png", "grad": "bg_grad_soft.png",
        "freeze": "bg_freeze_soft.png", "freeze2": "bg_freeze2_soft.png",
-       "shop": "bg_shop_soft.png", "house": "bg_house_soft.png"}
+       "shop": "bg_shop_soft.png", "house": "bg_house_soft.png", "funeral": "bg_funeral_soft.png"}
 
 CW, CH = 4.20, 4.20
 CZ = 0.46

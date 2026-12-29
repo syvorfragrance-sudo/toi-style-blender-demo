@@ -1,0 +1,19 @@
+{
+  "duration": 58.0,
+  "segments": [
+    {"t0": 0.00,  "t1": 3.13,  "bg": "class",   "char": "boss", "counter": null, "brow": "brow_raised", "cam_y": -10.70, "focus_z": 2.117},
+    {"t0": 3.13,  "t1": 4.90,  "bg": "class",   "char": "boss", "counter": null, "brow": "brow_raised", "cam_y": -7.90,  "focus_z": 1.65},
+    {"t0": 4.90,  "t1": 9.32,  "bg": "hall",    "char": "man",  "counter": null, "brow": "brow_sad",    "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 9.32,  "t1": 12.42, "bg": "hall",    "char": "boss", "counter": null, "brow": "brow_angry",  "cam_y": -7.90,  "focus_z": 1.65},
+    {"t0": 12.42, "t1": 15.01, "bg": "hall",    "char": "man",  "counter": null, "brow": "brow_sad",    "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 15.01, "t1": 17.52, "bg": "hall",    "char": "man",  "counter": null, "brow": "brow_sad",    "cam_y": -7.90,  "focus_z": 1.65},
+    {"t0": 17.52, "t1": 20.56, "bg": "hall",    "char": "boss", "counter": null, "brow": "brow_raised", "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 20.56, "t1": 25.91, "bg": "hall",    "char": "man",  "counter": null, "brow": "brow_sad",    "cam_y": -7.90,  "focus_z": 1.65},
+    {"t0": 25.91, "t1": 27.80, "bg": "hall",    "char": "man",  "counter": null, "brow": "brow_sad",    "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 27.80, "t1": 30.79, "bg": "grad",    "char": "boss", "counter": null, "brow": "brow_sad",    "cam_y": -7.90,  "focus_z": 1.65},
+    {"t0": 30.79, "t1": 33.97, "bg": "grad",    "char": "man",  "counter": null, "brow": "brow_sad",    "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 33.97, "t1": 38.10, "bg": "class",   "char": "man",  "counter": null, "brow": "brow_raised", "cam_y": -7.90,  "focus_z": 1.65},
+    {"t0": 38.10, "t1": 44.69, "bg": "grad",    "char": "boss", "counter": null, "brow": "brow_raised", "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 44.69, "t1": 58.00, "bg": "card",    "char": null,   "counter": null}
+  ]
+}

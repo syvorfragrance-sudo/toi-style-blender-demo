@@ -1,0 +1,20 @@
+{
+  "duration": 58.0,
+  "segments": [
+    {"t0": 0.00,  "t1": 2.63,  "bg": "funeral", "char": "man",   "counter": "fine_500",   "brow": "brow_sad",    "cam_y": -10.70, "focus_z": 2.117},
+    {"t0": 2.63,  "t1": 4.66,  "bg": "funeral", "char": "man",   "counter": "fine_500",   "brow": "brow_sad",    "cam_y": -7.90,  "focus_z": 1.65},
+    {"t0": 4.66,  "t1": 6.22,  "bg": "funeral", "char": "man",   "counter": "fine_500",   "brow": "brow_sad",    "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 6.22,  "t1": 10.05, "bg": "funeral", "char": "man",   "counter": "fine_500",   "brow": "brow_sad",    "cam_y": -7.90,  "focus_z": 1.65},
+    {"t0": 10.05, "t1": 12.44, "bg": "funeral", "char": "man",   "counter": "fine_5000",  "brow": "brow_sad",    "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 12.44, "t1": 19.25, "bg": "funeral", "char": "man",   "counter": "fine_5000",  "brow": "brow_sad",    "cam_y": -7.90,  "focus_z": 1.65},
+    {"t0": 19.25, "t1": 21.82, "bg": "funeral", "char": "woman", "counter": "fine_5000",  "brow": "brow_sad",    "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 21.82, "t1": 27.48, "bg": "funeral", "char": "man",   "counter": "fine_5000",  "brow": "brow_sad",    "cam_y": -7.90,  "focus_z": 1.65},
+    {"t0": 27.48, "t1": 32.90, "bg": "funeral", "char": "man",   "counter": "fine_31000", "brow": "brow_sad",    "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 32.90, "t1": 35.52, "bg": "funeral", "char": "man",   "counter": "fine_31000", "brow": "brow_sad",    "cam_y": -7.90,  "focus_z": 1.65},
+    {"t0": 35.52, "t1": 38.59, "bg": "hall",    "char": "man",   "counter": "fine_31000", "brow": "brow_sad",    "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 38.59, "t1": 44.11, "bg": "class",   "char": "man",   "counter": "fine_31000", "brow": "brow_raised", "cam_y": -7.90,  "focus_z": 1.65},
+    {"t0": 44.11, "t1": 46.43, "bg": "class",   "char": "man",   "counter": "fine_31000", "brow": "brow_raised", "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 46.43, "t1": 48.26, "bg": "class",   "char": "man",   "counter": "fine_31000", "brow": "brow_sad",    "cam_y": -7.90,  "focus_z": 1.65},
+    {"t0": 48.26, "t1": 58.00, "bg": "card",    "char": null,    "counter": null}
+  ]
+}
