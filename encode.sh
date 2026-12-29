@@ -19,7 +19,7 @@ if [ -n "$AUDIO" ] && [ -f "$AUDIO" ]; then
     -i "$TITLE" -i "$ENDCARD" -i "$AUDIO" \
     -filter_complex "$FC;[3:a]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]" \
     -map "[v]" -map "[a]" -c:v libx264 -preset medium -crf 19 -pix_fmt yuv420p \
-    -c:a aac -b:a 192k -shortest -movflags +faststart demo.mp4
+    -c:a aac -b:a 192k -t "$DUR" -movflags +faststart demo.mp4
 else
   echo "no audio -> silent"
   ffmpeg -y -hide_banner -loglevel warning \
