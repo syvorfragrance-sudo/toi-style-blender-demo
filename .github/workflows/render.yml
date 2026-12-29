@@ -1,0 +1,85 @@
+name: render
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "smoke (4 stills) or full (video)"
+        type: choice
+        options: [smoke, full]
+        default: smoke
+      samples:
+        default: "24"
+      resx:
+        default: "1280"
+      resy:
+        default: "720"
+      duration:
+        default: "72"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache Blender
+        uses: actions/cache@v4
+        with:
+          path: /opt/blender-4.2.3-linux-x64
+          key: blender-4.2.3-linux-x64
+      - name: Install Blender
+        run: |
+          set -e
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libx11-6 libxi6 libxrender1 libxxf86vm1 libxfixes3 libxkbcommon0 libgl1 libgomp1 libsm6 libxext6 libxmu6
+          if [ ! -x /opt/blender-4.2.3-linux-x64/blender ]; then
+            curl -sSL -o /tmp/b.tar.xz https://download.blender.org/release/Blender4.2/blender-4.2.3-linux-x64.tar.xz
+            sudo mkdir -p /opt
+            sudo tar -xf /tmp/b.tar.xz -C /opt
+          fi
+          /opt/blender-4.2.3-linux-x64/blender --version | head -3
+      - name: Render
+        env:
+          MODE: ${{ inputs.mode }}
+          SHARD: ${{ matrix.shard }}
+          SHARDS: "4"
+          DURATION: ${{ inputs.duration }}
+          SAMPLES: ${{ inputs.samples }}
+          RESX: ${{ inputs.resx }}
+          RESY: ${{ inputs.resy }}
+        run: bash render.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.shard }}
+          path: out/
+          retention-days: 3
+          if-no-files-found: error
+
+  encode:
+    needs: render
+    if: inputs.mode == 'full'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          merge-multiple: true
+          path: frames
+      - name: Encode
+        run: |
+          set -e
+          echo "frames: $(ls frames | wc -l)"
+          ls frames | sort | head -3
+          ffmpeg -y -hide_banner -loglevel warning -framerate 24 -start_number 1 \
+            -i frames/frame_%04d.png -c:v libx264 -preset medium -crf 20 \
+            -pix_fmt yuv420p -movflags +faststart demo.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,r_frame_rate,nb_frames -of default=nw=1 demo.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: demo.mp4
+          retention-days: 7
