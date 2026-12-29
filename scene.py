@@ -25,7 +25,10 @@ D2R = math.radians
 # ---------------- palette (linear RGB) ----------------
 OUTLINE = (0.105, 0.048, 0.235)   # deep purple line work
 WHITE   = (0.950, 0.940, 0.925)   # face / hands
-HAIR    = (0.430, 0.360, 0.385)   # muted mauve
+HAIR    = (0.360, 0.300, 0.330)   # muted mauve
+HAIR2   = (0.470, 0.400, 0.430)   # lighter strand
+SCARF   = (0.820, 0.520, 0.130)   # mustard scarf
+GLASS   = (0.190, 0.100, 0.055)   # glasses frame
 CREAM   = (0.900, 0.820, 0.640)   # sweater body
 SLEEVE  = (0.400, 0.165, 0.285)   # mauve sleeves
 WALL    = (0.430, 0.520, 0.430)   # sage wallpaper
@@ -147,6 +150,21 @@ def box(name, parent, size, loc=(0,0,0), color=WHITE, rot=(0,0,0), bevel=0.0, ro
     _prep(o, parent, loc, rot, size, m)
     return o
 
+def torus(name, parent, big, small, loc=(0,0,0), color=GLASS, rot=(0,0,0), segs=48):
+    bpy.ops.object.select_all(action='DESELECT')
+    bpy.ops.mesh.primitive_torus_add(major_radius=big, minor_radius=small,
+                                     major_segments=segs, minor_segments=8, location=(0,0,0))
+    o = bpy.context.object
+    o.name = name
+    bpy.context.view_layer.objects.active = o
+    o.select_set(True)
+    o.rotation_euler = (D2R(90), 0, 0)
+    bpy.ops.object.transform_apply(location=False, rotation=True, scale=False)
+    bpy.ops.object.shade_smooth()
+    m = mat(name + "_m", color, 0.55)
+    _prep(o, parent, loc, rot, (1, 1, 1), m)
+    return o
+
 # ---------------- scene ----------------
 def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -200,42 +218,61 @@ def build():
     # ===== character =====
     root = empty("char_root", (0, 0, 0))
 
-    body = empty("body", (0, 0, 1.03), root)
-    blob("torso", body, (0.400, 0.30, 0.420), (0, 0, 0), CREAM, ol=0.040)
-    blob("collar", body, (0.130, 0.11, 0.042), (0, -0.08, 0.33), WHITE, ol=0.026)
-    arm_l = empty("arm_l", (-0.290, -0.16, -0.01), body, rot=(0, D2R(-30), 0))
-    blob("arm_l_m", arm_l, (0.105, 0.115, 0.28), (0, 0, -0.02), SLEEVE, ol=0.034)
-    arm_r = empty("arm_r", (0.290, -0.16, -0.01), body, rot=(0, D2R(30), 0))
-    blob("arm_r_m", arm_r, (0.105, 0.115, 0.28), (0, 0, -0.02), SLEEVE, ol=0.034)
-    hand_l = empty("hand_l", (-0.055, -0.31, -0.17), body)
-    blob("hand_l_m", hand_l, (0.085, 0.08, 0.085), (0, 0, 0), WHITE, ol=0.030)
-    hand_r = empty("hand_r", (0.055, -0.31, -0.17), body)
-    blob("hand_r_m", hand_r, (0.085, 0.08, 0.085), (0, 0, 0), WHITE, ol=0.030)
+    body = empty("body", (0, 0, 0.98), root)
+    blob("torso", body, (0.545, 0.36, 0.460), (0, 0, 0), CREAM, ol=0.044)
+    blob("shoulder_l", body, (-0.455, 0.02, 0.30), (0.175, 0.170, 0.150), CREAM, ol=0.040)
+    blob("shoulder_r", body, (0.455, 0.02, 0.30), (0.175, 0.170, 0.150), CREAM, ol=0.040)
+    disc("scarf", body, (0.250, 0.30, 0.085), (0, -0.04, 0.36), SCARF, ol=0.030, segs=48)
+    arm_l = empty("arm_l", (-0.300, -0.16, -0.04), body, rot=(0, D2R(-40), 0))
+    blob("arm_l_m", arm_l, (0.120, 0.130, 0.315), (0, 0, -0.02), SLEEVE, ol=0.036)
+    arm_r = empty("arm_r", (0.300, -0.16, -0.04), body, rot=(0, D2R(40), 0))
+    blob("arm_r_m", arm_r, (0.120, 0.130, 0.315), (0, 0, -0.02), SLEEVE, ol=0.036)
 
-    neck = empty("neck", (0, 0, 1.38), root)
-    blob("neck_m", neck, (0.110, 0.105, 0.11), (0, 0, 0), WHITE, ol=0.032)
+    hand_l = empty("hand_l", (-0.105, -0.315, -0.20), body)
+    disc("hand_l_palm", hand_l, (0.105, 0.075, 0.125), (0, 0, 0), WHITE, ol=0.030, segs=40)
+    blob("hand_l_f1", hand_l, (0.028, 0.05, 0.072), (-0.036, -0.02, 0.115), WHITE, ol=0.024, segs=16)
+    blob("hand_l_f2", hand_l, (0.028, 0.05, 0.072), (0.034, -0.02, 0.112), WHITE, ol=0.024, segs=16)
+    hand_r = empty("hand_r", (0.105, -0.315, -0.20), body)
+    disc("hand_r_palm", hand_r, (0.105, 0.075, 0.125), (0, 0, 0), WHITE, ol=0.030, segs=40)
+    blob("hand_r_f1", hand_r, (0.028, 0.05, 0.072), (-0.036, -0.02, 0.115), WHITE, ol=0.024, segs=16)
+    blob("hand_r_f2", hand_r, (0.028, 0.05, 0.072), (0.034, -0.02, 0.112), WHITE, ol=0.024, segs=16)
 
-    head = empty("head", (0, 0, 1.90), root)
-    # hair behind the head
-    disc("hair", head, (0.525, 0.26, 0.42), (0, 0.06, 0.34), HAIR, ol=0.034, segs=80)
-    blob("bun", head, (0.125, 0.11, 0.115), (0, 0.08, 0.66), HAIR, ol=0.028, segs=32)
-    # face
-    disc("face", head, (0.545, 0.30, 0.570), (0, -0.02, 0.0), WHITE, ol=0.040, segs=96)
+    neck = empty("neck", (0, 0, 1.34), root)
+    disc("neck_m", neck, (0.120, 0.13, 0.095), (0, 0, 0), WHITE, ol=0.032, segs=32)
 
-    brow_l = empty("brow_l", (-0.215, -0.21, 0.265), head)
-    blob("brow_l_m", brow_l, (0.140, 0.045, 0.042), (0, 0, 0), OUTLINE, ol=0.0, segs=28)
-    brow_r = empty("brow_r", (0.215, -0.21, 0.265), head)
-    blob("brow_r_m", brow_r, (0.140, 0.045, 0.042), (0, 0, 0), OUTLINE, ol=0.0, segs=28)
+    head = empty("head", (0, 0, 1.88), root)
+    disc("hair_back", head, (0.670, 0.30, 0.470), (0, 0.08, 0.185), HAIR, ol=0.042, segs=96)
+    blob("lock_l", head, (0.090, 0.11, 0.250), (-0.585, -0.02, -0.09), HAIR, ol=0.030, rot=(0, D2R(7), 0), segs=28)
+    blob("lock_r", head, (0.090, 0.11, 0.250), (0.585, -0.02, -0.09), HAIR, ol=0.030, rot=(0, D2R(-7), 0), segs=28)
+    blob("bun", head, (0.150, 0.135, 0.140), (0, 0.10, 0.585), HAIR, ol=0.032, segs=32)
+    disc("face", head, (0.615, 0.32, 0.560), (0, -0.03, 0.0), WHITE, ol=0.050, segs=96)
+    for i, (hx, hz, hr, ang) in enumerate([(-0.30, 0.395, 0.150, 22), (0.0, 0.430, 0.165, 0), (0.30, 0.395, 0.150, -22)]):
+        blob("fringe%d" % i, head, (hr, 0.075, 0.115), (hx, -0.185, hz), HAIR2, ol=0.026,
+             rot=(0, D2R(ang), 0), segs=28)
 
-    eye_l = empty("eye_l", (-0.190, -0.235, 0.025), head)
-    blob("eye_l_m", eye_l, (0.078, 0.05, 0.088), (0, 0, 0), OUTLINE, ol=0.0, segs=28)
-    disc("eye_l_hi", eye_l, (0.016, 0.02, 0.016), (-0.026, -0.078, 0.036), WHITE, ol=0.0, segs=16)
-    eye_r = empty("eye_r", (0.190, -0.235, 0.025), head)
-    blob("eye_r_m", eye_r, (0.078, 0.05, 0.088), (0, 0, 0), OUTLINE, ol=0.0, segs=28)
-    disc("eye_r_hi", eye_r, (0.016, 0.02, 0.016), (-0.026, -0.078, 0.036), WHITE, ol=0.0, segs=16)
+    brow_l = empty("brow_l", (-0.175, -0.235, 0.230), head)
+    blob("brow_l_m", brow_l, (0.185, 0.050, 0.056), (0, 0, 0), OUTLINE, ol=0.0, segs=28)
+    brow_r = empty("brow_r", (0.175, -0.235, 0.230), head)
+    blob("brow_r_m", brow_r, (0.185, 0.050, 0.056), (0, 0, 0), OUTLINE, ol=0.0, segs=28)
 
-    mouth = empty("mouth", (0, -0.235, -0.28), head)
-    disc("mouth_m", mouth, (0.098, 0.06, 0.032), (0, 0, 0), OUTLINE, ol=0.0, segs=40)
+    eye_l = empty("eye_l", (-0.215, -0.255, 0.030), head)
+    blob("eye_l_m", eye_l, (0.050, 0.045, 0.058), (0, 0, 0), OUTLINE, ol=0.0, segs=24)
+    disc("eye_l_hi", eye_l, (0.014, 0.02, 0.014), (-0.018, -0.050, 0.022), WHITE, ol=0.0, segs=16)
+    disc("lid_l", eye_l, (0.062, 0.03, 0.013), (0, -0.01, 0.062), OUTLINE, ol=0.0, segs=24)
+    eye_r = empty("eye_r", (0.215, -0.255, 0.030), head)
+    blob("eye_r_m", eye_r, (0.050, 0.045, 0.058), (0, 0, 0), OUTLINE, ol=0.0, segs=24)
+    disc("eye_r_hi", eye_r, (0.014, 0.02, 0.014), (-0.018, -0.050, 0.022), WHITE, ol=0.0, segs=16)
+    disc("lid_r", eye_r, (0.062, 0.03, 0.013), (0, -0.01, 0.062), OUTLINE, ol=0.0, segs=24)
+
+    torus("glass_l", head, 0.150, 0.013, (-0.215, -0.300, 0.030))
+    torus("glass_r", head, 0.150, 0.013, (0.215, -0.300, 0.030))
+    disc("glass_bridge", head, (0.055, 0.02, 0.011), (0, -0.300, 0.055), GLASS, ol=0.0, segs=24)
+    disc("glass_arm_l", head, (0.085, 0.02, 0.011), (-0.395, -0.240, 0.055), GLASS, ol=0.0, segs=16, rot=(0, D2R(28), 0))
+    disc("glass_arm_r", head, (0.085, 0.02, 0.011), (0.395, -0.240, 0.055), GLASS, ol=0.0, segs=16, rot=(0, D2R(-28), 0))
+
+    disc("nose", head, (0.020, 0.02, 0.030), (0, -0.290, -0.095), OUTLINE, ol=0.0, segs=16)
+    mouth = empty("mouth", (0, -0.290, -0.255), head)
+    disc("mouth_m", mouth, (0.090, 0.05, 0.014), (0, 0, 0), OUTLINE, ol=0.0, segs=40)
 
     # ===== lights =====
     def area(name, loc, rot, size, energy, color):
@@ -380,8 +417,8 @@ def animate(P):
         (1700, 0.00,  0,   0),
     ]
     for fr, dz, tl, trr in beats:
-        kf(brow_l, "location", fr, (-0.215, -0.21, 0.265 + dz))
-        kf(brow_r, "location", fr, (0.215, -0.21, 0.265 + dz))
+        kf(brow_l, "location", fr, (-0.175, -0.235, 0.230 + dz))
+        kf(brow_r, "location", fr, (0.175, -0.235, 0.230 + dz))
         kf(brow_l, "rotation_euler", fr, (0, D2R(tl), 0))
         kf(brow_r, "rotation_euler", fr, (0, D2R(trr), 0))
 
@@ -401,16 +438,16 @@ def animate(P):
 
     # --- talking: bursts of mouth movement ---
     talk_windows = [(30, 300), (430, 760), (880, 1150), (1260, 1560), (1650, 1710)]
-    kf(mouth, "scale", 1, (1, 1, 0.55))
+    kf(mouth, "scale", 1, (1, 1, 1.0))
     for (s, e) in talk_windows:
-        kf(mouth, "scale", s - 4, (1, 1, 0.55))
+        kf(mouth, "scale", s - 4, (1, 1, 1.0))
         fr = s
         while fr < e:
-            amp = random.uniform(0.35, 1.55)
+            amp = random.uniform(0.9, 5.2)
             w = 1.0 + random.uniform(-0.10, 0.16)
             kf(mouth, "scale", fr, (w, 1, amp))
             fr += random.randint(2, 4)
-        kf(mouth, "scale", e + 6, (1, 1, 0.45))
+        kf(mouth, "scale", e + 6, (1, 1, 0.9))
 
     # --- arms / hands: small gestures ---
     kf(arm_l, "rotation_euler", 1, (0, D2R(-32), 0))
@@ -425,15 +462,15 @@ def animate(P):
     kf(arm_r, "rotation_euler", 1600, (0, D2R(30), 0))
 
     # right hand lifts in a small wave between frames 900-1180
-    kf(hand_r, "location", 1, (0.055, -0.31, -0.17))
-    kf(hand_r, "location", 880, (0.055, -0.31, -0.17))
-    kf(hand_r, "location", 960, (0.30, -0.28, 0.10))
+    kf(hand_r, "location", 1, (0.105, -0.315, -0.20))
+    kf(hand_r, "location", 880, (0.105, -0.315, -0.20))
+    kf(hand_r, "location", 960, (0.40, -0.30, 0.12))
     kf(hand_r, "rotation_euler", 960, (0, 0, D2R(10)))
-    kf(hand_r, "location", 1020, (0.36, -0.28, 0.20))
+    kf(hand_r, "location", 1020, (0.46, -0.30, 0.24))
     kf(hand_r, "rotation_euler", 1020, (0, 0, D2R(-12)))
-    kf(hand_r, "location", 1080, (0.30, -0.28, 0.10))
+    kf(hand_r, "location", 1080, (0.40, -0.30, 0.12))
     kf(hand_r, "rotation_euler", 1080, (0, 0, D2R(10)))
-    kf(hand_r, "location", 1150, (0.055, -0.31, -0.17))
+    kf(hand_r, "location", 1150, (0.105, -0.315, -0.20))
     kf(hand_r, "rotation_euler", 1150, (0, 0, 0))
 
     # smooth all curves
