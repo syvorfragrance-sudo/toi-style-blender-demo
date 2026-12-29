@@ -1,0 +1,25 @@
+{
+  "duration": 57.5,
+  "segments": [
+    {"t0": 0.00,  "t1": 1.73,  "bg": "gate",    "char": "man",   "counter": "17", "brow": "brow_raised", "cam_y": -10.70, "focus_z": 2.117},
+    {"t0": 1.73,  "t1": 3.79,  "bg": "gate",    "char": "man",   "counter": "19", "brow": "brow_sad",    "cam_y": -10.70, "focus_z": 2.117},
+    {"t0": 3.79,  "t1": 5.68,  "bg": "gate",    "char": "man",   "counter": "19", "brow": "brow_sad",    "cam_y": -7.90,  "focus_z": 1.65},
+    {"t0": 5.68,  "t1": 6.63,  "bg": "gate",    "char": "man",   "counter": "19", "brow": "brow_sad",    "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 6.63,  "t1": 8.62,  "bg": "gate",    "char": "man",   "counter": "19", "brow": "brow_raised", "cam_y": -7.90,  "focus_z": 1.65},
+    {"t0": 8.62,  "t1": 14.52, "bg": "gate",    "char": "man31", "counter": "23", "brow": "brow_sad",    "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 14.52, "t1": 17.04, "bg": "kitchen", "char": "man31", "counter": "23", "brow": "brow_raised", "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 17.04, "t1": 19.47, "bg": "kitchen", "char": "man31", "counter": "23", "brow": "brow_sad",    "cam_y": -7.90,  "focus_z": 1.65},
+    {"t0": 19.47, "t1": 21.63, "bg": "kitchen", "char": "man31", "counter": "23", "brow": "brow_sad",    "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 21.63, "t1": 24.25, "bg": "kitchen", "char": "man31", "counter": "24", "brow": "brow_sad",    "cam_y": -7.90,  "focus_z": 1.65},
+    {"t0": 24.25, "t1": 27.11, "bg": "kitchen", "char": "man31", "counter": "24", "brow": "brow_sad",    "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 27.11, "t1": 29.30, "bg": "street",  "char": "man31", "counter": "31", "brow": "brow_sad",    "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 29.30, "t1": 32.35, "bg": "street",  "char": "man31", "counter": "31", "brow": "brow_raised", "cam_y": -7.90,  "focus_z": 1.65},
+    {"t0": 32.35, "t1": 34.23, "bg": "street",  "char": "man40", "counter": "40", "brow": "brow_sad",    "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 34.23, "t1": 38.17, "bg": "grad",    "char": "man74", "counter": "74", "brow": "brow_sad",    "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 38.17, "t1": 39.61, "bg": "grad",    "char": "man74", "counter": "74", "brow": "brow_raised", "cam_y": -7.90,  "focus_z": 1.65},
+    {"t0": 39.61, "t1": 42.50, "bg": "grad",    "char": "woman", "counter": "74", "brow": "brow_raised", "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 42.50, "t1": 45.91, "bg": "grad",    "char": "man74", "counter": "74", "brow": "brow_sad",    "cam_y": -7.90,  "focus_z": 1.65},
+    {"t0": 45.91, "t1": 49.03, "bg": "grad",    "char": "man74", "counter": "74", "brow": "brow_sad",    "cam_y": -8.90,  "focus_z": 1.75},
+    {"t0": 49.03, "t1": 57.50, "bg": "card",    "char": null,    "counter": null}
+  ]
+}
