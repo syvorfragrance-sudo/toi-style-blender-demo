@@ -24,7 +24,18 @@ TOTAL = 1440
 D2R = math.radians
 
 EXPR = ["base", "brow_raised", "brow_angry", "brow_sad", "mouth_half", "mouth_open",
-        "eyes_closed", "raised_mouth_half", "raised_mouth_open"]
+        "eyes_closed"]
+
+# two-character cast: every expression key maps to a keyed art file
+CAST = {
+    "woman": {k: "char_woman_%s.png" % k for k in EXPR},
+    "man": {"base": "char_man_base.png", "brow_raised": "char_man_brow_raised.png",
+            "brow_angry": "char_man_brow_angry.png", "brow_sad": "char_man_brow_angry.png",
+            "mouth_half": "char_man_mouth_open.png", "mouth_open": "char_man_mouth_open.png",
+            "eyes_closed": "char_man_eyes_closed.png"},
+}
+# shot plan: woman 1-420, man 421-900, woman 901-1440
+SHOTS = [(1, 420, "woman"), (421, 900, "man"), (901, TOTAL, "woman")]
 
 def tex_mat(path):
     img = bpy.data.images.load(path)
@@ -81,9 +92,13 @@ def build():
     CW, CH = 4.20, 4.20          # plane size (art is square)
     CZ = 0.46                     # vertical centre so the body runs off frame bottom
     planes = {}
-    for i, k in enumerate(EXPR):
-        p = plane("char_" + k, CW, CH, (0, -0.002 * i, CZ), tex_mat(os.path.join(ART, "char_%s.png" % k)), rig)
-        planes[k] = p
+    i = 0
+    for who, files in CAST.items():
+        for k in EXPR:
+            p = plane("%s_%s" % (who, k), CW, CH, (0, -0.002 * i, CZ),
+                      tex_mat(os.path.join(ART, files[k])), rig)
+            planes[(who, k)] = p
+            i += 1
 
     # camera
     focus = bpy.data.objects.new("focus", None)
@@ -137,6 +152,10 @@ def build():
 def schedule():
     """frame -> expression key"""
     random.seed(20261229)
+    who = {f: "woman" for f in range(1, TOTAL + 1)}
+    for (s0, e0, w) in SHOTS:
+        for f in range(s0, e0 + 1):
+            who[f] = w
     sched = {f: "base" for f in range(1, TOTAL + 1)}
 
     # talking bursts: mouth flips between half and open
@@ -167,7 +186,7 @@ def schedule():
             if fr + d <= TOTAL:
                 sched[fr + d] = "eyes_closed"
         fr += random.randint(70, 130)
-    return sched
+    return {f: (who[f], sched[f]) for f in sched}
 
 def animate(P):
     planes, rig, cam, focus = P["planes"], P["rig"], P["cam"], P["focus"]
