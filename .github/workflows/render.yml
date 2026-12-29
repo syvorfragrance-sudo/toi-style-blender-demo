@@ -9,11 +9,11 @@ on:
         options: [smoke, full]
         default: smoke
       samples:
-        default: "16"
+        default: "10"
       resx:
-        default: "1280"
+        default: "960"
       resy:
-        default: "720"
+        default: "540"
       duration:
         default: "60"
 

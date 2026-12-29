@@ -7,7 +7,7 @@ def log(*a):
 
 def get_args():
     a = sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else []
-    d = {"samples":"24","resx":"1280","resy":"720","start":"1","end":"1728","stills":""}
+    d = {"samples":"24","resx":"1280","resy":"720","start":"1","end":"1728","stills":"","out":""}
     for i in range(0, len(a)-1, 2):
         d[a[i].lstrip("-")] = a[i+1]
     return d
@@ -16,6 +16,7 @@ A = get_args()
 SAMPLES = int(A["samples"]); RESX = int(A["resx"]); RESY = int(A["resy"])
 FSTART = int(A["start"]); FEND = int(A["end"])
 STILLS = [int(x) for x in A["stills"].split(",") if x.strip()]
+OUT = A.get("out", "")
 
 FPS = 24
 TOTAL = 1440          # 60 seconds
@@ -288,8 +289,8 @@ def build():
         sc.cycles.denoiser = 'OPENIMAGEDENOISE'
     except Exception:
         pass
-    sc.cycles.max_bounces = 4
-    sc.cycles.diffuse_bounces = 3
+    sc.cycles.max_bounces = 3
+    sc.cycles.diffuse_bounces = 2
     sc.cycles.glossy_bounces = 2
     sc.cycles.transmission_bounces = 2
     sc.cycles.transparent_max_bounces = 4
@@ -303,6 +304,9 @@ def build():
     sc.view_settings.exposure = 0.0
     sc.view_settings.look = 'None'
     sc.render.use_persistent_data = True
+    if OUT:
+        sc.render.filepath = OUT
+        log("output path:", OUT)
     return dict(root=root, body=body, head=head, brow_l=brow_l, brow_r=brow_r,
                 eye_l=eye_l, eye_r=eye_r, mouth=mouth, arm_l=arm_l, arm_r=arm_r,
                 hand_l=hand_l, hand_r=hand_r, cam=cam, target=target)

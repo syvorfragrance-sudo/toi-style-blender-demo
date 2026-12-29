@@ -23,6 +23,8 @@ else
   if [ "$SHARD" -eq $(( SHARDS - 1 )) ]; then END=$FRAMES; fi
   echo "shard $SHARD frames $START-$END of $FRAMES"
   time "$BL" -b -noaudio --factory-startup -P scene.py -o "$PWD/out/frame_####" -F PNG -- \
-     --samples "$SAMPLES" --resx "$RESX" --resy "$RESY" --start "$START" --end "$END" 2>&1 | tail -15
+     --samples "$SAMPLES" --resx "$RESX" --resy "$RESY" --start "$START" --end "$END" \
+     --out "$PWD/out/frame_####" 2>&1 | tail -15
 fi
-echo "--- produced:"; ls -la out | head -5; ls out | wc -l
+echo "--- produced:"; ls -la out | head -5; N=$(ls out | wc -l); echo "count=$N"
+if [ "$MODE" = "full" ] && [ "$N" -lt 1 ]; then echo "ERROR: no frames written"; exit 1; fi
