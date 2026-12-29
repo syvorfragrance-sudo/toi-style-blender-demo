@@ -164,8 +164,8 @@ def schedule():
         fr = s
         while fr < min(e, TOTAL):
             k = "mouth_open" if random.random() < 0.5 else "mouth_half"
-            if raised:
-                k = "raised_" + k
+            if raised and random.random() < 0.30:
+                k = "brow_raised"
             for d in range(random.randint(3, 5)):
                 if fr + d <= TOTAL:
                     sched[fr + d] = k
@@ -186,7 +186,7 @@ def schedule():
             if fr + d <= TOTAL:
                 sched[fr + d] = "eyes_closed"
         fr += random.randint(70, 130)
-    return {f: (who[f], sched[f]) for f in sched}
+    return {f: (who[f], sched[f] if sched[f] in CAST[who[f]] else "base") for f in sched}
 
 def animate(P):
     planes, rig, cam, focus = P["planes"], P["rig"], P["cam"], P["focus"]
